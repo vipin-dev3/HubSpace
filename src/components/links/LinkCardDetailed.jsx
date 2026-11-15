@@ -12,6 +12,7 @@ export default function LinkCardDetailed({ link }) {
   const { incrementClick, setSelectedTag, addToast } = useLinks();
   const [copied, setCopied] = useState(false);
 
+  const isProject = link.categoryId === 'my-projects';
   const domain = extractDomain(link.url);
 
   const handleCopy = (e) => {
@@ -30,7 +31,13 @@ export default function LinkCardDetailed({ link }) {
   };
 
   return (
-    <div className="group relative rounded-xl craft-card p-4 sm:p-4.5 flex flex-col justify-between transition-all duration-200">
+    <div
+      className={`group relative rounded-xl craft-card p-4 sm:p-4.5 flex flex-col justify-between transition-all duration-200 ${
+        isProject
+          ? 'border-amber-500/25 hover:border-amber-500/50 dark:border-amber-500/20 dark:hover:border-amber-400/40'
+          : ''
+      }`}
+    >
       {/* Top Section: Favicon, Title, Domain & Copy */}
       <div>
         <div className="flex items-start justify-between gap-3 mb-2.5">
@@ -50,9 +57,16 @@ export default function LinkCardDetailed({ link }) {
               >
                 <span className="truncate">{link.title}</span>
               </a>
-              <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
-                {domain}
-              </p>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate">
+                  {domain}
+                </p>
+                {isProject && (
+                  <span className="text-[9px] font-mono font-medium px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                    Project
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 

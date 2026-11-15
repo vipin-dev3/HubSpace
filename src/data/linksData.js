@@ -5,6 +5,16 @@
 
 export const INITIAL_CATEGORIES = [
   {
+    id: 'my-projects',
+    name: 'My Projects',
+    description: 'Personal software creations, interactive web applications, tools, and portfolios built by Vipin.',
+    icon: 'Sparkles',
+    color: 'amber',
+    badgeClass: 'bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-rose-500/15 text-amber-500 dark:text-amber-400 border-amber-500/30',
+    glowColor: 'rgba(245, 158, 11, 0.3)',
+    isSpecial: true,
+  },
+  {
     id: 'ai-tools',
     name: 'AI & Machine Learning',
     description: 'LLM benchmark arenas, open model hubs, serverless inference APIs, and generative developer systems.',
@@ -115,6 +125,87 @@ export const INITIAL_CATEGORIES = [
 ];
 
 export const INITIAL_LINKS = [
+  // ==========================================
+  // 0. My Projects (7 links)
+  // ==========================================
+  {
+    id: 'link-project-medaidconnect',
+    title: 'MedAidConnect | Emergency Healthcare Crowdfunding',
+    url: 'https://mac-web-lake.vercel.app/',
+    description: 'Zero-misuse emergency healthcare crowdfunding platform featuring direct hospital escrow payment protection and blockchain auditing.',
+    categoryId: 'my-projects',
+    tags: ['Healthcare', 'Crowdfunding', 'Web App', 'Escrow', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:00:00.000Z',
+  },
+  {
+    id: 'link-project-petpulse',
+    title: 'PetPulse — Modern Petcare Management Platform',
+    url: 'https://vipin-dev3.github.io/PetPulse/',
+    description: 'Comprehensive petcare management platform with health tracking, activity logging, veterinary records, and companion care workflows.',
+    categoryId: 'my-projects',
+    tags: ['Petcare', 'Health', 'Dashboard', 'Platform', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:05:00.000Z',
+  },
+  {
+    id: 'link-project-omnicalc',
+    title: 'OmniCalc Pro | Computational Instrument',
+    url: 'https://calculatorvip.netlify.app/',
+    description: 'Precision multi-system computational workbench featuring scientific computation, programmer bases, metrology conversion, financial tools, and 2D function plotting.',
+    categoryId: 'my-projects',
+    tags: ['Calculator', 'Math', 'Scientific', 'Tool', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:10:00.000Z',
+  },
+  {
+    id: 'link-project-rog',
+    title: 'ARMOURY CRATE // ROG Gaming Vault',
+    url: 'https://vipin-dev3.github.io/ROG/',
+    description: 'Immersive Republic of Gamers (ROG) Armoury Crate themed gaming vault, interactive telemetry hardware dashboard, and portal.',
+    categoryId: 'my-projects',
+    tags: ['Gaming', 'ROG', 'Dashboard', 'Interactive', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:15:00.000Z',
+  },
+  {
+    id: 'link-project-designvault',
+    title: 'DesignVault Engine — Editorial Web Design Library',
+    url: 'https://designvault.onrender.com/',
+    description: 'Multi-page editorial web design system, interactive UI component catalog, typography styles, and curated digital design showcase.',
+    categoryId: 'my-projects',
+    tags: ['Design System', 'UI Library', 'Editorial', 'Web Design', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:20:00.000Z',
+  },
+  {
+    id: 'link-project-keycraft',
+    title: 'KeyCraft Arena — Multi-Tier Adaptive Typing',
+    url: 'https://key-craft-arena.vercel.app/',
+    description: 'Adaptive multi-tier typing application dynamically adjusting mechanics, visual aesthetics, and sound feedback across Kids, Youth, and Adult challenge modes.',
+    categoryId: 'my-projects',
+    tags: ['Typing', 'Game', 'Adaptive UI', 'Skill Training', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:25:00.000Z',
+  },
+  {
+    id: 'link-project-drawing-archive',
+    title: 'AVATAR | Fine Art Drawing Archive & Gallery',
+    url: 'https://vipin-dev3.github.io/Drawing-Archive/',
+    description: 'Contemporary fine art gallery archiving hand-drawn pencil artwork, anime ink studies, wildlife graphite portraits, and mythic character illustrations.',
+    categoryId: 'my-projects',
+    tags: ['Art Gallery', 'Drawing', 'Anime Ink', 'Portfolio', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-11-15T10:30:00.000Z',
+  },
+
   // ==========================================
   // 1. AI & Machine Learning (24 links)
   // ==========================================

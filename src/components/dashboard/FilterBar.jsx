@@ -285,6 +285,7 @@ export default function FilterBar() {
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             const count = counts[cat.id] || 0;
+            const isSpecial = cat.isSpecial || cat.id === 'my-projects';
 
             return (
               <button
@@ -293,21 +294,35 @@ export default function FilterBar() {
                 onClick={() => handleSelectCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-semibold shadow-sm'
+                    ? isSpecial
+                      ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold shadow-sm border border-amber-400/50'
+                      : 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-semibold shadow-sm'
+                    : isSpecial
+                    ? 'bg-amber-500/[0.08] text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 border border-amber-500/30 hover:border-amber-500/50'
                     : 'bg-white dark:bg-[#10131d] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.07] hover:border-slate-300 dark:hover:border-white/20'
                 }`}
               >
                 <CategoryIcon
                   name={cat.icon}
                   className={`w-3.5 h-3.5 ${
-                    isSelected ? 'text-blue-400 dark:text-blue-600' : 'text-slate-400'
+                    isSelected
+                      ? isSpecial
+                        ? 'text-white'
+                        : 'text-blue-400 dark:text-blue-600'
+                      : isSpecial
+                      ? 'text-amber-500 dark:text-amber-400'
+                      : 'text-slate-400'
                   }`}
                 />
                 <span className="truncate max-w-[130px]">{cat.name}</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
                     isSelected
-                      ? 'bg-slate-800 text-slate-200 dark:bg-slate-200 dark:text-slate-800'
+                      ? isSpecial
+                        ? 'bg-black/20 text-white'
+                        : 'bg-slate-800 text-slate-200 dark:bg-slate-200 dark:text-slate-800'
+                      : isSpecial
+                      ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                       : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
                   }`}
                 >

@@ -11,6 +11,7 @@ export default function CategorySection({ category, links }) {
   const { viewMode, collapsedCategories, toggleCategoryCollapse, setModalState } = useLinks();
 
   const isCollapsed = Boolean(collapsedCategories[category.id]);
+  const isSpecial = Boolean(category.isSpecial || category.id === 'my-projects');
 
   const handleAddLinkToCategory = (e) => {
     e.stopPropagation();
@@ -27,11 +28,21 @@ export default function CategorySection({ category, links }) {
       {/* Category Section Header */}
       <div
         onClick={() => toggleCategoryCollapse(category.id)}
-        className="flex items-center justify-between p-3.5 sm:p-4 rounded-xl craft-panel cursor-pointer select-none transition-all duration-150 mb-3 hover:border-slate-300 dark:hover:border-white/20"
+        className={`flex items-center justify-between p-3.5 sm:p-4 rounded-xl craft-panel cursor-pointer select-none transition-all duration-150 mb-3 ${
+          isSpecial
+            ? 'border-amber-500/40 dark:border-amber-500/30 bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.02] to-transparent shadow-[0_0_25px_-10px_rgba(245,158,11,0.25)] hover:border-amber-500/60 dark:hover:border-amber-400/50'
+            : 'hover:border-slate-300 dark:hover:border-white/20'
+        }`}
       >
         <div className="flex items-center gap-3 min-w-0">
-          {/* Subtle Tonal Category Emblem */}
-          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
+          {/* Tonal Category Emblem */}
+          <div
+            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+              isSpecial
+                ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
+            }`}
+          >
             <CategoryIcon name={category.icon} className="w-4 h-4" />
           </div>
 
@@ -40,6 +51,11 @@ export default function CategorySection({ category, links }) {
               <h2 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate tracking-tight">
                 {category.name}
               </h2>
+              {isSpecial && (
+                <span className="hidden xs:inline-flex items-center gap-1 text-[9px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                  ★ Personal Showcase
+                </span>
+              )}
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06] shrink-0">
                 {links.length}
               </span>
