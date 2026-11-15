@@ -8,10 +8,10 @@ export const INITIAL_CATEGORIES = [
     id: 'my-projects',
     name: 'My Projects',
     description: 'Personal software creations, interactive web applications, tools, and portfolios built by Vipin.',
-    icon: 'Sparkles',
+    icon: 'Code2',
     color: 'amber',
-    badgeClass: 'bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-rose-500/15 text-amber-500 dark:text-amber-400 border-amber-500/30',
-    glowColor: 'rgba(245, 158, 11, 0.3)',
+    badgeClass: 'bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30',
+    glowColor: 'rgba(245, 158, 11, 0.25)',
     isSpecial: true,
   },
   {

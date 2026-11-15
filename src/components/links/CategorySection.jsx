@@ -52,8 +52,8 @@ export default function CategorySection({ category, links }) {
                 {category.name}
               </h2>
               {isSpecial && (
-                <span className="hidden xs:inline-flex items-center gap-1 text-[9px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
-                  ★ Personal Showcase
+                <span className="hidden xs:inline-flex items-center text-[9px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                  Personal Showcase
                 </span>
               )}
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06] shrink-0">
