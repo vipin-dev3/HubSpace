@@ -222,9 +222,9 @@ export const INITIAL_LINKS = [
   },
   {
     id: 'link-design-arena',
-    title: 'Design Arena',
-    url: 'https://www.designarena.ai/',
-    description: 'AI design evaluation platform benchmarking generative UI, creative systems, and frontend code generation models.',
+    title: 'Intelligence (Design Arena)',
+    url: 'https://intelligence.ai/',
+    description: 'AI benchmarking platform (formerly Design Arena) evaluating leading models side-by-side across websites, games, images, video, and creative UI tasks.',
     categoryId: 'ai-tools',
     tags: ['AI', 'Design', 'Generative UI', 'Benchmark'],
     isPinned: false,
@@ -512,9 +512,9 @@ export const INITIAL_LINKS = [
   },
   {
     id: 'link-remove-bg',
-    title: 'Remove.bg',
-    url: 'https://www.remove.bg/',
-    description: 'High-precision AI background removal tool isolating subjects and exporting transparent cutouts in seconds.',
+    title: 'Canva Background Remover (Remove.bg)',
+    url: 'https://www.canva.com/features/background-remover/',
+    description: 'AI background removal tool integrated into Canva following the sunset of standalone Remove.bg, isolating subjects and generating transparent cutouts.',
     categoryId: 'creative-design',
     tags: ['Design', 'Image Editing', 'AI', 'Background Remover'],
     isPinned: true,
@@ -601,7 +601,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-voicestudio',
     title: 'VoiceStudio (GitHub)',
-    url: 'https://github.com/debpalash/voicestudio',
+    url: 'https://github.com/VoiceStudio-Labs/VoiceStudio',
     description: 'Open-source, fully-local ElevenLabs alternative providing voice cloning, speech synthesis, dubbing, and transcription across 600+ languages.',
     categoryId: 'creative-design',
     tags: ['Voice Cloning', 'TTS', 'Audio', 'Open Source', 'ElevenLabs Alternative', 'Speech'],
@@ -612,7 +612,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-openmontage',
     title: 'OpenMontage (GitHub)',
-    url: 'https://github.com/calesthio/openmontage',
+    url: 'https://github.com/OpenMontageInc/OpenMontage',
     description: 'Open-source agentic video production system with 12 automated pipelines, 100+ creative tools, and modular skills for AI video creation.',
     categoryId: 'creative-design',
     tags: ['Video Production', 'AI Video', 'Open Source', 'Motion Design', 'Automation', 'GitHub'],
@@ -1031,7 +1031,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-welib',
     title: 'WeLib',
-    url: 'https://welib.org/',
+    url: 'https://welib.gl/',
     description: 'Community-driven decentralized library providing aggregated book searching and multi-source literature links.',
     categoryId: 'books',
     tags: ['Books', 'Search Engine', 'Digital Library'],
@@ -1348,7 +1348,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-streamex',
     title: 'Streamex',
-    url: 'https://www.streamex.hn/',
+    url: 'https://streamex.ws/',
     description: 'Free on-demand media streaming portal indexing the latest movies, television series, and cinematic releases.',
     categoryId: 'movies-anime',
     tags: ['Movies', 'TV Shows', 'Streaming', 'Entertainment'],
@@ -1359,7 +1359,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-framextv',
     title: 'frameXTV',
-    url: 'https://framextv.cc/',
+    url: 'https://framextv.lol/',
     description: 'Ad-free on-demand streaming portal providing high-definition playback for recent cinematic movies, series, and TV episodes.',
     categoryId: 'movies-anime',
     tags: ['Movies', 'TV Shows', 'Streaming', 'Cinema', 'Entertainment'],
@@ -1381,7 +1381,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-miruro',
     title: 'Miruro',
-    url: 'https://miruro.cx/',
+    url: 'https://www.miruro.cx/',
     description: 'Modern ad-free anime streaming web app featuring a subbed and dubbed HD catalog, airing schedules, and AniList sync.',
     categoryId: 'movies-anime',
     tags: ['Anime', 'Streaming', 'Sub & Dub', 'AniList', 'HD Anime'],
