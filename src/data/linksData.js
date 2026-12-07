@@ -61,8 +61,8 @@ export const INITIAL_CATEGORIES = [
   },
   {
     id: 'presentation-pdf',
-    name: 'Presentations & Slides',
-    description: 'AI presentation generators, interactive slide decks, and spaced repetition flashcard systems.',
+    name: 'Presentations & PDF Tools',
+    description: 'AI presentation generators, interactive slide decks, PDF utilities, and spaced repetition flashcard systems.',
     icon: 'Presentation',
     color: 'violet',
     badgeClass: 'bg-violet-500/10 text-violet-400 border-violet-500/20 dark:text-violet-300',
@@ -207,7 +207,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 1. AI & Machine Learning (24 links)
+  // 1. AI & Machine Learning (25 links)
   // ==========================================
   {
     id: 'link-arena-ai',
@@ -473,9 +473,20 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-04T10:35:00.000Z',
   },
+  {
+    id: 'link-deepl',
+    title: 'DeepL',
+    url: 'https://www.deepl.com/en',
+    description: 'High-accuracy AI neural machine translation platform supporting 30+ languages, full document translation, and DeepL Write.',
+    categoryId: 'ai-tools',
+    tags: ['Translation', 'AI', 'Languages', 'Writing', 'Productivity'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:00:00.000Z',
+  },
 
   // ==========================================
-  // 2. Creative Studio & Design (15 links)
+  // 2. Creative Studio & Design (28 links)
   // ==========================================
   {
     id: 'link-jitter-video',
@@ -642,9 +653,152 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-04T10:50:00.000Z',
   },
+  {
+    id: 'link-cleanup-pictures',
+    title: 'Cleanup Pictures',
+    url: 'https://cleanup.pictures/',
+    description: 'Free AI image cleanup and inpainting tool removing unwanted objects, people, text, watermarks, and defects from photos in seconds.',
+    categoryId: 'creative-design',
+    tags: ['Photo Editing', 'Object Removal', 'Inpainting', 'AI', 'Design'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:05:00.000Z',
+  },
+  {
+    id: 'link-colorspace',
+    title: 'ColorSpace',
+    url: 'https://mycolor.space/',
+    description: 'Instant color palette and CSS gradient generator creating matching color schemes and 3-color gradients from any single hex color.',
+    categoryId: 'creative-design',
+    tags: ['Colors', 'Palettes', 'CSS Gradients', 'UI Design', 'Web Design'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:10:00.000Z',
+  },
+  {
+    id: 'link-photopea',
+    title: 'Photopea',
+    url: 'https://www.photopea.com/',
+    description: 'Full-featured free browser-based raster and vector image editor supporting PSD, XCF, Sketch, XD, CDR, and RAW formats.',
+    categoryId: 'creative-design',
+    tags: ['Photo Editor', 'Photoshop Alternative', 'PSD', 'Design', 'Browser Tool'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:15:00.000Z',
+  },
+  {
+    id: 'link-canva',
+    title: 'Canva',
+    url: 'https://www.canva.com/',
+    description: 'Online visual design studio for crafting presentations, social graphics, posters, resumes, and short videos with templates.',
+    categoryId: 'creative-design',
+    tags: ['Design', 'Graphics', 'Templates', 'Presentations', 'Creative'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:20:00.000Z',
+  },
+  {
+    id: 'link-excalidraw',
+    title: 'Excalidraw',
+    url: 'https://excalidraw.com/',
+    description: 'Open-source virtual collaborative whiteboard for sketching architecture diagrams, flowcharts, and wireframes with a hand-drawn feel.',
+    categoryId: 'creative-design',
+    tags: ['Whiteboard', 'Diagrams', 'Wireframes', 'Open Source', 'Collaboration'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:25:00.000Z',
+  },
+  {
+    id: 'link-unsplash',
+    title: 'Unsplash',
+    url: 'https://unsplash.com/',
+    description: 'High-resolution photography community offering millions of free-to-use stock images from creators worldwide.',
+    categoryId: 'creative-design',
+    tags: ['Stock Photos', 'Photography', 'Free Media', 'Design Assets'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:30:00.000Z',
+  },
+  {
+    id: 'link-pexels',
+    title: 'Pexels',
+    url: 'https://www.pexels.com/',
+    description: 'Free stock photography and HD/4K video library curated for designers, developers, and content creators.',
+    categoryId: 'creative-design',
+    tags: ['Stock Photos', 'Stock Video', 'Free Media', 'Design Assets'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:35:00.000Z',
+  },
+  {
+    id: 'link-pixabay',
+    title: 'Pixabay',
+    url: 'https://pixabay.com/',
+    description: 'Royalty-free creative community providing free stock photos, illustrations, vector graphics, videos, and audio tracks.',
+    categoryId: 'creative-design',
+    tags: ['Stock Photos', 'Vectors', 'Illustrations', 'Royalty-Free', 'Audio'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:40:00.000Z',
+  },
+  {
+    id: 'link-google-fonts',
+    title: 'Google Fonts',
+    url: 'https://fonts.google.com/',
+    description: 'Open-source typography library hosting over 1,600 free web font families and Material Icons ready for web and UI projects.',
+    categoryId: 'creative-design',
+    tags: ['Typography', 'Fonts', 'Icons', 'Web Design', 'Open Source'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:45:00.000Z',
+  },
+  {
+    id: 'link-coolors',
+    title: 'Coolors',
+    url: 'https://coolors.co/',
+    description: 'Fast color palette generator, contrast checker, and color scheme explorer tailored for designers and frontend developers.',
+    categoryId: 'creative-design',
+    tags: ['Color Palette', 'Contrast Checker', 'UI Design', 'Design Tools'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:50:00.000Z',
+  },
+  {
+    id: 'link-tinypng',
+    title: 'TinyPNG',
+    url: 'https://tinypng.com/',
+    description: 'Smart lossy image compressor shrinking AVIF, JPEG XL, WebP, PNG, and JPEG file sizes with minimal visual quality loss.',
+    categoryId: 'creative-design',
+    tags: ['Image Compression', 'WebP', 'PNG', 'Web Performance', 'Assets'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T10:55:00.000Z',
+  },
+  {
+    id: 'link-squoosh',
+    title: 'Squoosh',
+    url: 'https://squoosh.app/',
+    description: 'Privacy-first browser image optimizer built by Google Chrome Labs comparing WebP, AVIF, MozJPEG, and OxiPNG codecs locally.',
+    categoryId: 'creative-design',
+    tags: ['Image Optimizer', 'Compression', 'WebP', 'AVIF', 'Local Processing'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:00:00.000Z',
+  },
+  {
+    id: 'link-qrcode-monkey',
+    title: 'QR Code Monkey',
+    url: 'https://www.qrcode-monkey.com/',
+    description: 'Free custom QR code generator supporting embedded logos, custom gradients, shapes, and high-resolution SVG/EPS vector export.',
+    categoryId: 'creative-design',
+    tags: ['QR Code', 'Vector', 'SVG', 'Design Tool', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:05:00.000Z',
+  },
 
   // ==========================================
-  // 3. Cyber Security & OSINT (18 links)
+  // 3. Cyber Security & OSINT (20 links)
   // ==========================================
   {
     id: 'link-virustotal',
@@ -844,9 +998,31 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-04T10:55:00.000Z',
   },
+  {
+    id: 'link-10minutemail',
+    title: '10 Minute Mail',
+    url: 'https://10minutemail.com/',
+    description: 'Disposable temporary email address lasting 10 minutes to protect your primary inbox from spam, trackers, and one-time signups.',
+    categoryId: 'cyber-security',
+    tags: ['Privacy', 'Temp Mail', 'Disposable Email', 'Anti-Spam'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:10:00.000Z',
+  },
+  {
+    id: 'link-hibp',
+    title: 'Have I Been Pwned',
+    url: 'https://haveibeenpwned.com/',
+    description: 'Trusted data breach search engine checking whether your email address or passwords have appeared in known public leaks.',
+    categoryId: 'cyber-security',
+    tags: ['Cybersecurity', 'Data Breaches', 'Email Lookup', 'Privacy', 'OSINT'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:15:00.000Z',
+  },
 
   // ==========================================
-  // 4. Education & Coding (12 links)
+  // 4. Education & Coding (21 links)
   // ==========================================
   {
     id: 'link-edx',
@@ -980,6 +1156,105 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-04T11:00:00.000Z',
   },
+  {
+    id: 'link-languagetool',
+    title: 'LanguageTool',
+    url: 'https://languagetool.org/',
+    description: 'Multilingual AI grammar, punctuation, and style checker supporting over 30 languages across web browsers and desktop editors.',
+    categoryId: 'education-learning',
+    tags: ['Writing', 'Grammar', 'Proofreading', 'Multilingual', 'Productivity'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:20:00.000Z',
+  },
+  {
+    id: 'link-quillbot',
+    title: 'QuillBot',
+    url: 'https://quillbot.com/',
+    description: 'Writing assistant offering AI paraphrasing, grammar checking, summarizing, translation, and citation generation tools.',
+    categoryId: 'education-learning',
+    tags: ['Writing', 'Paraphrasing', 'Grammar', 'Citations', 'Academic'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:25:00.000Z',
+  },
+  {
+    id: 'link-grammarly',
+    title: 'Grammarly',
+    url: 'https://www.grammarly.com/',
+    description: 'Real-time writing assistant checking spelling, grammar, clarity, and tone across browsers, documents, and apps.',
+    categoryId: 'education-learning',
+    tags: ['Writing', 'Grammar', 'Spelling', 'Productivity', 'Editing'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:30:00.000Z',
+  },
+  {
+    id: 'link-google-scholar',
+    title: 'Google Scholar',
+    url: 'https://scholar.google.com/',
+    description: 'Academic search engine indexing peer-reviewed papers, theses, books, abstracts, citations, and court opinions across disciplines.',
+    categoryId: 'education-learning',
+    tags: ['Research', 'Academic', 'Papers', 'Citations', 'Google'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:35:00.000Z',
+  },
+  {
+    id: 'link-khan-academy',
+    title: 'Khan Academy',
+    url: 'https://www.khanacademy.org/',
+    description: 'Free nonprofit interactive learning platform offering video lessons and practice exercises in math, science, economics, and computing.',
+    categoryId: 'education-learning',
+    tags: ['Education', 'Math', 'Science', 'Computing', 'Free Courses'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:40:00.000Z',
+  },
+  {
+    id: 'link-geogebra',
+    title: 'GeoGebra',
+    url: 'https://www.geogebra.org/',
+    description: 'Interactive mathematics suite combining graphing calculators, geometry construction, 3D plotting, and CAS tools.',
+    categoryId: 'education-learning',
+    tags: ['Math', 'Graphing', 'Geometry', 'Education', 'STEM'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:45:00.000Z',
+  },
+  {
+    id: 'link-mit-ocw',
+    title: 'MIT OpenCourseWare',
+    url: 'https://ocw.mit.edu/',
+    description: 'Free and open digital publication of lecture notes, problem sets, exams, and video courses from virtually all MIT subjects.',
+    categoryId: 'education-learning',
+    tags: ['MIT', 'University Courses', 'Open Education', 'Computer Science', 'STEM'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:50:00.000Z',
+  },
+  {
+    id: 'link-ifixit',
+    title: 'iFixit',
+    url: 'https://www.ifixit.com/',
+    description: 'Open-source global repair community providing free step-by-step teardown and DIY repair manuals for electronics and hardware.',
+    categoryId: 'education-learning',
+    tags: ['Hardware', 'Repair Guides', 'DIY', 'Electronics', 'Manuals'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T11:55:00.000Z',
+  },
+  {
+    id: 'link-google-arts-culture',
+    title: 'Google Arts & Culture',
+    url: 'https://artsandculture.google.com/',
+    description: 'Interactive cultural archive partnering with 2,000+ museums worldwide for virtual gallery tours and ultra-high-res art exploration.',
+    categoryId: 'education-learning',
+    tags: ['Art', 'Culture', 'Museums', 'History', 'Virtual Tours'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:00:00.000Z',
+  },
 
   // ==========================================
   // 5. Books & Literature (8 links)
@@ -1074,7 +1349,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 6. Presentations & Slides (2 links)
+  // 6. Presentations & PDF Tools (6 links)
   // ==========================================
   {
     id: 'link-gamma',
@@ -1098,9 +1373,53 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-12T12:00:00.000Z',
   },
+  {
+    id: 'link-tinywow',
+    title: 'TinyWow',
+    url: 'https://tinywow.com/',
+    description: 'All-in-one free online suite of PDF, image, video, file conversion, and AI writing utilities with automatic file deletion.',
+    categoryId: 'presentation-pdf',
+    tags: ['PDF', 'File Converter', 'Image Tools', 'Video Tools', 'Free Utilities'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:05:00.000Z',
+  },
+  {
+    id: 'link-pdf24',
+    title: 'PDF24 Tools',
+    url: 'https://tools.pdf24.org/en/',
+    description: 'Free unlimited PDF toolkit to merge, split, compress, edit, sign, OCR, and convert documents with zero watermarks or registration.',
+    categoryId: 'presentation-pdf',
+    tags: ['PDF', 'Merge', 'Compress', 'OCR', 'No Watermark'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:10:00.000Z',
+  },
+  {
+    id: 'link-ilovepdf',
+    title: 'iLovePDF',
+    url: 'https://www.ilovepdf.com/',
+    description: 'Popular online PDF workspace to merge, split, compress, organize, and convert PDF, Word, PowerPoint, Excel, and image files.',
+    categoryId: 'presentation-pdf',
+    tags: ['PDF', 'Converter', 'Merge', 'Compress', 'Productivity'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:15:00.000Z',
+  },
+  {
+    id: 'link-smallpdf',
+    title: 'Smallpdf',
+    url: 'https://smallpdf.com/',
+    description: 'Streamlined online PDF editor, compressor, e-signer, and document format converter accessible directly in the browser.',
+    categoryId: 'presentation-pdf',
+    tags: ['PDF', 'Editor', 'E-Sign', 'Converter', 'Productivity'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:20:00.000Z',
+  },
 
   // ==========================================
-  // 7. File Sharing & Downloads (5 links)
+  // 7. File Sharing & Downloads (6 links)
   // ==========================================
   {
     id: 'link-cobalt',
@@ -1157,9 +1476,20 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-19T14:00:00.000Z',
   },
+  {
+    id: 'link-downsub',
+    title: 'DownSub',
+    url: 'https://downsub.com/',
+    description: 'Free online subtitle downloader extracting SRT, VTT, and TXT captions from YouTube, Viki, Dailymotion, and 50+ video sites.',
+    categoryId: 'download-transfer',
+    tags: ['Subtitles', 'SRT', 'YouTube', 'Downloader', 'Captions'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:25:00.000Z',
+  },
 
   // ==========================================
-  // 8. Software & GitHub Repos (10 links)
+  // 8. Software & GitHub Repos (11 links)
   // ==========================================
   {
     id: 'link-openalternative',
@@ -1271,6 +1601,17 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-03-04T11:15:00.000Z',
   },
+  {
+    id: 'link-alternativeto',
+    title: 'AlternativeTo',
+    url: 'https://alternativeto.net/',
+    description: 'Crowdsourced software recommendation directory helping you discover free, open-source, and cross-platform alternatives to paid apps.',
+    categoryId: 'software-tools',
+    tags: ['Software Discovery', 'Open Source', 'Alternatives', 'Apps', 'Directory'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:30:00.000Z',
+  },
 
   // ==========================================
   // 9. Curated Web Indexes (6 links)
@@ -1343,7 +1684,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 10. Movies & Anime (8 links)
+  // 10. Movies & Anime (9 links)
   // ==========================================
   {
     id: 'link-streamex',
@@ -1432,6 +1773,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-03-04T11:20:00.000Z',
+  },
+  {
+    id: 'link-justwatch',
+    title: 'JustWatch',
+    url: 'https://www.justwatch.com/',
+    description: 'Universal streaming search engine showing where to legally stream, rent, or buy movies and TV shows across global platforms.',
+    categoryId: 'movies-anime',
+    tags: ['Streaming Guide', 'Movies', 'TV Shows', 'Search Engine', 'Discovery'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-07T12:35:00.000Z',
   },
 
   // ==========================================
