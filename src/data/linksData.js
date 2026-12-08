@@ -207,7 +207,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 1. AI & Machine Learning (25 links)
+  // 1. AI & Machine Learning (26 links)
   // ==========================================
   {
     id: 'link-arena-ai',
@@ -483,6 +483,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-07T10:00:00.000Z',
+  },
+  {
+    id: 'link-taaft',
+    title: "There's An AI For That",
+    url: 'https://theresanaiforthat.com/',
+    description: 'Comprehensive task-based AI aggregator and discovery directory indexing thousands of AI tools, models, and workflows across use cases.',
+    categoryId: 'ai-tools',
+    tags: ['AI Directory', 'Aggregator', 'Discovery', 'Productivity', 'Tools'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-08T12:20:00.000Z',
   },
 
   // ==========================================
