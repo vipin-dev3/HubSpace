@@ -1,0 +1,50 @@
+name: Deploy to Hugging Face Space
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+jobs:
+  build-and-sync-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Add Hugging Face Space metadata README
+        run: |
+          cat <<'EOF' > dist/README.md
+          ---
+          title: HubSpace
+          emoji: 🌖
+          colorFrom: yellow
+          colorTo: indigo
+          sdk: static
+          pinned: false
+          license: mit
+          ---
+
+          HubSpace — Curated Digital Atlas & Bookmarks.
+          EOF
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+
+      - name: Upload dist to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          uvx hf upload vipin-dev7/HubSpace ./dist --type space --delete="*" --commit-message="Deploy HubSpace from GitHub (${{ github.sha }})"
