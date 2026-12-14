@@ -1,8 +1,7 @@
 name: Deploy to Hugging Face Space
 
+# Manual trigger only so pushes do not fail when no Hugging Face Space is active.
 on:
-  push:
-    branches: ['main']
   workflow_dispatch:
 
 jobs:

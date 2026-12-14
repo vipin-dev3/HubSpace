@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/vipin-dev3/HubSpace/actions/workflows/ci.yml/badge.svg)](https://github.com/vipin-dev3/HubSpace/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/vipin-dev3/HubSpace/actions/workflows/deploy.yml/badge.svg)](https://github.com/vipin-dev3/HubSpace/actions/workflows/deploy.yml)
-[![Deploy to Hugging Face Space](https://github.com/vipin-dev3/HubSpace/actions/workflows/huggingface.yml/badge.svg)](https://github.com/vipin-dev3/HubSpace/actions/workflows/huggingface.yml)
+[![Release](https://github.com/vipin-dev3/HubSpace/actions/workflows/release.yml/badge.svg)](https://github.com/vipin-dev3/HubSpace/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-v0.1.0-10b981.svg)](CHANGELOG.md)
 
@@ -11,7 +11,7 @@
 Browser bookmarks quickly turn into unsearchable folders full of dead links, cluttered across devices. **HubSpace** packages **153 verified free/freemium web tools and personal projects** across **13 categories** into a single static web app with instant hybrid search, 7 architectural themes, zero-backend `localStorage` persistence, and one-click JSON backup/restore.
 
 - **Live Demo (GitHub Pages)**: [https://vipin-dev3.github.io/HubSpace/](https://vipin-dev3.github.io/HubSpace/)
-- **Live Mirror (Hugging Face Space)**: [https://huggingface.co/spaces/vipin-dev7/HubSpace](https://huggingface.co/spaces/vipin-dev7/HubSpace)
+- **Releases**: [https://github.com/vipin-dev3/HubSpace/releases](https://github.com/vipin-dev3/HubSpace/releases)
 
 ---
 
