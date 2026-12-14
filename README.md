@@ -223,7 +223,6 @@ HubSpace/
 │   ├── workflows/
 │   │   ├── ci.yml              # Lint, Vitest coverage, build, npm audit (Ubuntu & Windows)
 │   │   ├── deploy.yml          # GitHub Pages auto-deploy on main
-│   │   ├── huggingface.yml     # Hugging Face Static Space auto-sync on main
 │   │   └── release.yml         # Tag-triggered (v*.*.*) GitHub Release + SHA256SUMS
 │   ├── dependabot.yml          # Weekly npm and GitHub Actions updates
 │   └── PULL_REQUEST_TEMPLATE.md
