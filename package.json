@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "docs:screenshots": "node docs/scripts/capture-screenshots.mjs"
   },
   "dependencies": {
     "autoprefixer": "^10.6.1",
@@ -37,6 +38,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
     "oxlint": "^1.88.0",
+    "playwright-core": "^1.66.0",
     "vite": "^8.3.4",
     "vitest": "^5.1.2"
   }
