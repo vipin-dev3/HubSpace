@@ -1,0 +1,37 @@
+name: Link / Feature Suggestion
+description: Suggest a free/open-source tool or feature improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal summary
+      description: Share the URL (for link suggestions) or describe the UI feature.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Target Category (if suggesting a link)
+      options:
+        - AI & Machine Learning
+        - Creative Studio & Design
+        - Cyber Security & OSINT
+        - Education & Coding
+        - Books & Literature
+        - Presentations & PDF Tools
+        - File Sharing & Downloads
+        - Software & GitHub Repos
+        - Curated Web Indexes
+        - Movies & Anime
+        - Typing Mastery
+        - Games & Simulation
+        - Application Feature / UI
+  - type: checkboxes
+    id: free_tier
+    attributes:
+      label: Verification
+      options:
+        - label: Confirmed the tool is open-source or provides a usable free tier without upfront payment
+          required: false
