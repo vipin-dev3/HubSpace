@@ -7,8 +7,7 @@ import {
   DownloadCloud,
   LogOut,
 } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
-import { useAuth } from '../../context/AuthContext';
+import { useLinks, useAuth } from '../../hooks/useContexts';
 import ThemeSelector from '../common/ThemeSelector';
 import BrandLogo from '../common/BrandLogo';
 

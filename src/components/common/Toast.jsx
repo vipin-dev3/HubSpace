@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 
 export default function ToastContainer() {
   const { toasts, removeToast } = useLinks();

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Palette, Check, ChevronDown } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../hooks/useContexts';
 
 export default function ThemeSelector({ align = 'right', showLabel = true }) {
   const { theme, setTheme, activeThemeMeta, availableThemes } = useTheme();

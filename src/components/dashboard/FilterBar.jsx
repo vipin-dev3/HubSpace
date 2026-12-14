@@ -11,7 +11,7 @@ import {
   Check,
   SlidersHorizontal,
 } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 import CategoryIcon from '../common/CategoryIcon';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 

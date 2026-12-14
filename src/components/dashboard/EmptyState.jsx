@@ -1,6 +1,6 @@
 import React from 'react';
 import { SearchX, Plus, RotateCcw } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 
 export default function EmptyState() {
   const { searchQuery, setSearchQuery, selectedCategory, setSelectedCategory, setSelectedTag, setModalState } = useLinks();

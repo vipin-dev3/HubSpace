@@ -1,50 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Globe, Plus } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 import { formatUrl, isValidUrl, extractDomain } from '../../utils/urlHelper';
 import FaviconImage from '../common/FaviconImage';
 
-export default function AddEditLinkModal() {
-  const { modalState, setModalState, categories, addLink, updateLink } = useLinks();
-  const isOpen = modalState.addEditOpen;
-  const editingLink = modalState.editingLink;
+function AddEditLinkForm({
+  editingLink,
+  preselectedCategory,
+  categories,
+  addLink,
+  updateLink,
+  onClose,
+}) {
   const isEditing = Boolean(editingLink);
 
-  const [title, setTitle] = useState('');
-  const [url, setUrl] = useState('');
-  const [description, setDescription] = useState('');
-  const [categoryId, setCategoryId] = useState('');
-  const [tags, setTags] = useState([]);
+  const [title, setTitle] = useState(() => editingLink?.title || '');
+  const [url, setUrl] = useState(() => editingLink?.url || '');
+  const [description, setDescription] = useState(() => editingLink?.description || '');
+  const [categoryId, setCategoryId] = useState(
+    () => editingLink?.categoryId || preselectedCategory || categories[0]?.id || 'ai-tools'
+  );
+  const [tags, setTags] = useState(() => editingLink?.tags || []);
   const [newTagInput, setNewTagInput] = useState('');
   const [urlError, setUrlError] = useState('');
 
-  // Populate or reset form whenever modal opens or editingLink changes
-  useEffect(() => {
-    if (isOpen) {
-      if (editingLink) {
-        setTitle(editingLink.title || '');
-        setUrl(editingLink.url || '');
-        setDescription(editingLink.description || '');
-        setCategoryId(editingLink.categoryId || categories[0]?.id || 'ai-tools');
-        setTags(editingLink.tags || []);
-      } else {
-        setTitle('');
-        setUrl('');
-        setDescription('');
-        setCategoryId(modalState.preselectedCategory || categories[0]?.id || 'ai-tools');
-        setTags([]);
-      }
-      setUrlError('');
-      setNewTagInput('');
-    }
-  }, [isOpen, editingLink, modalState.preselectedCategory, categories]);
-
-  if (!isOpen) return null;
-
-  const handleClose = () => {
-    setModalState((prev) => ({ ...prev, addEditOpen: false, editingLink: null }));
-  };
+  const handleClose = onClose;
 
   const handleAddTag = () => {
     const trimmed = newTagInput.trim().replace(/^#/, '');
@@ -288,5 +269,30 @@ export default function AddEditLinkModal() {
         </motion.div>
       </div>
     </AnimatePresence>
+  );
+}
+
+export default function AddEditLinkModal() {
+  const { modalState, setModalState, categories, addLink, updateLink } = useLinks();
+  const isOpen = modalState.addEditOpen;
+
+  if (!isOpen) return null;
+
+  const handleClose = () => {
+    setModalState((prev) => ({ ...prev, addEditOpen: false, editingLink: null }));
+  };
+
+  const formKey = `${modalState.editingLink?.id || 'new'}-${modalState.preselectedCategory || 'default'}`;
+
+  return (
+    <AddEditLinkForm
+      key={formKey}
+      editingLink={modalState.editingLink}
+      preselectedCategory={modalState.preselectedCategory}
+      categories={categories}
+      addLink={addLink}
+      updateLink={updateLink}
+      onClose={handleClose}
+    />
   );
 }

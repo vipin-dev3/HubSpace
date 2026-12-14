@@ -1,9 +1,8 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { useState } from 'react';
+import { AuthContext } from './store';
 
-const AuthContext = createContext();
-
-const VALID_USERNAME = 'Dracula';
-const VALID_PASSWORD = 'Tools';
+const VALID_USERNAME = import.meta.env.VITE_VAULT_USERNAME || 'Dracula';
+const VALID_PASSWORD = import.meta.env.VITE_VAULT_PASSWORD || 'Tools';
 const STORAGE_KEY = 'hubspace_auth_session';
 
 export function AuthProvider({ children }) {
@@ -88,12 +87,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 }

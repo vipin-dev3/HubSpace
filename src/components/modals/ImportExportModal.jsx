@@ -8,7 +8,7 @@ import {
   FileJson,
   AlertTriangle,
 } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 
 export default function ImportExportModal() {
   const {

@@ -6,11 +6,9 @@ import EmptyState from './components/dashboard/EmptyState';
 import CategorySection from './components/links/CategorySection';
 import AddEditLinkModal from './components/modals/AddEditLinkModal';
 import ImportExportModal from './components/modals/ImportExportModal';
-import ConfirmDeleteModal from './components/modals/ConfirmDeleteModal';
 import ToastContainer from './components/common/Toast';
 import LoginPage from './components/auth/LoginPage';
-import { useLinks } from './context/LinksContext';
-import { useAuth } from './context/AuthContext';
+import { useLinks, useAuth } from './hooks/useContexts';
 
 export default function App() {
   const { isAuthenticated } = useAuth();
@@ -101,7 +99,6 @@ export default function App() {
       {/* Modals & Floating Overlays */}
       <AddEditLinkModal />
       <ImportExportModal />
-      <ConfirmDeleteModal />
       <ToastContainer />
     </div>
   );

@@ -1,8 +1,7 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import { INITIAL_CATEGORIES, INITIAL_LINKS } from '../data/linksData';
-
-const LinksContext = createContext();
+import { LinksContext } from './store';
 
 const CURRENT_DATA_VERSION = 'v20_taaft_ai_directory';
 
@@ -126,8 +125,9 @@ function syncStorageWithInitialData() {
 
 export function LinksProvider({ children }) {
   // --- Persistent State ---
-  const [categories, setCategories] = useState(() => syncStorageWithInitialData().categories);
-  const [links, setLinks] = useState(() => syncStorageWithInitialData().links);
+  const [initialData] = useState(syncStorageWithInitialData);
+  const [categories, setCategories] = useState(initialData.categories);
+  const [links, setLinks] = useState(initialData.links);
 
   const [viewMode, setViewMode] = useState(() => {
     try {
@@ -151,7 +151,6 @@ export function LinksProvider({ children }) {
     editingLink: null, // null for new link or link object
     preselectedCategory: null,
     importExportOpen: false,
-    deleteConfirm: null, // null or link object to delete
   });
 
   // --- Toast Notifications ---
@@ -469,13 +468,5 @@ export function LinksProvider({ children }) {
       {children}
     </LinksContext.Provider>
   );
-}
-
-export function useLinks() {
-  const context = useContext(LinksContext);
-  if (!context) {
-    throw new Error('useLinks must be used within a LinksProvider');
-  }
-  return context;
 }
 

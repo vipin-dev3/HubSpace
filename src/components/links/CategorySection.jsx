@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Plus } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 import CategoryIcon from '../common/CategoryIcon';
 import LinkCardDetailed from './LinkCardDetailed';
 import LinkCardCompact from './LinkCardCompact';

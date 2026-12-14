@@ -3,7 +3,7 @@ import {
   Layers,
   Link2,
 } from 'lucide-react';
-import { useLinks } from '../../context/LinksContext';
+import { useLinks } from '../../hooks/useContexts';
 
 export default function StatsOverview() {
   const { links, categories } = useLinks();
