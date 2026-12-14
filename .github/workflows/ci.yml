@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: ${{ matrix.os }} / Node ${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ['ubuntu-latest', 'windows-latest']
+        node-version: ['22', '24']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run static analysis (oxlint)
+        run: npm run lint
+
+      - name: Run unit & integration tests with coverage
+        run: npm run test:coverage
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Run dependency vulnerability scan
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        run: npm audit --audit-level=high
+
+      - name: Upload coverage report artifact
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage
+          path: coverage/
+          retention-days: 14

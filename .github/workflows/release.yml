@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter & tests
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package release archives & checksums
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          tar -czf "release-assets/hubspace-${GITHUB_REF_NAME}-dist.tar.gz" -C dist .
+          (cd dist && zip -rq "../release-assets/hubspace-${GITHUB_REF_NAME}-dist.zip" .)
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/hubspace-${{ github.ref_name }}-dist.tar.gz
+            release-assets/hubspace-${{ github.ref_name }}-dist.zip
+            release-assets/SHA256SUMS.txt
