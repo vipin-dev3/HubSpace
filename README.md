@@ -8,7 +8,7 @@
 
 **A fast, client-side bookmark directory and curated web intelligence atlas built with React 19, Vite 8, and Tailwind CSS.**
 
-Browser bookmarks quickly turn into unsearchable folders full of dead links, cluttered across devices. **HubSpace** packages **153 verified free/freemium web tools and personal projects** across **13 categories** into a single static web app with instant hybrid search, 7 architectural themes, zero-backend `localStorage` persistence, and one-click JSON backup/restore.
+Browser bookmarks quickly turn into unsearchable folders full of dead links, cluttered across devices. **HubSpace** packages **160 verified free/freemium web tools and personal projects** across **13 categories** into a single static web app with instant hybrid search, 7 architectural themes, zero-backend `localStorage` persistence, and one-click JSON backup/restore.
 
 - **Live Demo (GitHub Pages)**: [https://vipin-dev3.github.io/HubSpace/](https://vipin-dev3.github.io/HubSpace/)
 - **Releases**: [https://github.com/vipin-dev3/HubSpace/releases](https://github.com/vipin-dev3/HubSpace/releases)
@@ -38,7 +38,7 @@ flowchart TD
     C -->|Locked| D["LoginPage"]
     C -->|Unlocked| E["LinksProvider<br/>(Seed Merge + localStorage Sync)"]
 
-    E --> F["INITIAL_LINKS (153)<br/>+ Custom User Links"]
+    E --> F["INITIAL_LINKS (160)<br/>+ Custom User Links"]
     F --> G["Hybrid Filter Engine<br/>Exact Substring + Fuse.js Fuzzy"]
 
     G --> H["Header & StatsOverview"]
@@ -181,8 +181,8 @@ All files : 75.66% Stmts | 69.39% Branch | 62.88% Funcs | 77.27% Lines
 ## Features & Directory Scope
 
 - **7 Custom Themes**: `Obsidian`, `Dracula`, `Matrix Cyber`, `Tokyo Night`, `Nord Frost`, `Amber CRT`, and `Clean Studio`.
-- **13 Curated Categories (153 Verified Links)**:
-  - `My Projects` (`7` personal projects showcase), `AI & Machine Learning` (`26`), `Creative Studio & Design` (`28`), `Cyber Security & OSINT` (`20`), `Education & Coding` (`21`), `Books & Literature` (`8`), `Presentations & PDF Tools` (`6`), `File Sharing & Downloads` (`6`), `Software & GitHub Repos` (`11`), `Curated Web Indexes` (`6`), `Movies & Anime` (`9`), `Typing Mastery` (`3`), `Games & Simulation` (`2`).
+- **13 Curated Categories (160 Verified Links)**:
+  - `My Projects` (`7` personal projects showcase), `AI & Machine Learning` (`29`), `Creative Studio & Design` (`29`), `Cyber Security & OSINT` (`20`), `Education & Coding` (`21`), `Books & Literature` (`8`), `Presentations & PDF Tools` (`6`), `File Sharing & Downloads` (`6`), `Software & GitHub Repos` (`13`), `Curated Web Indexes` (`7`), `Movies & Anime` (`9`), `Typing Mastery` (`3`), `Games & Simulation` (`2`).
 - **3 Responsive Views**: Detailed cards, compact grid, and list rows with 1-click URL copy, tag filtering, and collapsible category headers.
 
 ---
@@ -245,7 +245,7 @@ HubSpace/
 │   │   └── modals/             # AddEditLinkModal, ImportExportModal
 │   ├── constants/              # 7 theme metadata definitions
 │   ├── context/                # AuthProvider, ThemeProvider, LinksProvider, store.js
-│   ├── data/                   # Curated categories & 153 bookmark entries (linksData.js)
+│   ├── data/                   # Curated categories & 160 bookmark entries (linksData.js)
 │   ├── hooks/                  # useContexts, useKeyboardShortcuts
 │   ├── test/                   # Vitest unit & integration suite
 │   ├── utils/                  # URL parsing, validation, and favicon helpers

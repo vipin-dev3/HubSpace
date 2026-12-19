@@ -207,7 +207,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 1. AI & Machine Learning (26 links)
+  // 1. AI & Machine Learning (29 links)
   // ==========================================
   {
     id: 'link-arena-ai',
@@ -495,9 +495,42 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-08T12:20:00.000Z',
   },
+  {
+    id: 'link-lmstudio',
+    title: 'LM Studio',
+    url: 'https://lmstudio.ai/',
+    description: 'Free desktop app for discovering, downloading, and running local open-weight LLMs privately with an OpenAI-compatible local server.',
+    categoryId: 'ai-tools',
+    tags: ['Local LLM', 'Offline AI', 'GGUF', 'MLX', 'Desktop'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:00:00.000Z',
+  },
+  {
+    id: 'link-manus',
+    title: 'Manus',
+    url: 'https://manus.im/',
+    description: 'Autonomous general AI agent workspace with a free daily credit tier for research, coding, document generation, and multi-step execution.',
+    categoryId: 'ai-tools',
+    tags: ['AI Agent', 'Automation', 'Research', 'Freemium', 'Productivity'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:05:00.000Z',
+  },
+  {
+    id: 'link-z-ai-chat',
+    title: 'Z.ai Chat',
+    url: 'https://chat.z.ai/',
+    description: 'Free conversational AI assistant powered by GLM models for reasoning, coding, deep research, and document assistance.',
+    categoryId: 'ai-tools',
+    tags: ['AI Chat', 'GLM', 'Assistant', 'Coding', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:10:00.000Z',
+  },
 
   // ==========================================
-  // 2. Creative Studio & Design (28 links)
+  // 2. Creative Studio & Design (29 links)
   // ==========================================
   {
     id: 'link-jitter-video',
@@ -806,6 +839,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-07T11:05:00.000Z',
+  },
+  {
+    id: 'link-vividsites',
+    title: 'vividsites',
+    url: 'https://www.vividsites.app/',
+    description: 'Library of 3D Three.js cinematic website templates and interactive UI components with live previews and a free component tier.',
+    categoryId: 'creative-design',
+    tags: ['Three.js', '3D Web', 'Web Design', 'Prompts', 'UI Components'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:15:00.000Z',
   },
 
   // ==========================================
@@ -1500,7 +1544,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 8. Software & GitHub Repos (11 links)
+  // 8. Software & GitHub Repos (13 links)
   // ==========================================
   {
     id: 'link-openalternative',
@@ -1623,9 +1667,31 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-07T12:30:00.000Z',
   },
+  {
+    id: 'link-freeai',
+    title: 'FreeAI',
+    url: 'https://www.freeai.com/',
+    description: 'Free AI coding agent supporting terminal CLI workflows and open-source model integrations for software engineering.',
+    categoryId: 'software-tools',
+    tags: ['Coding Agent', 'CLI', 'AI Coding', 'Developer Tools', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:20:00.000Z',
+  },
+  {
+    id: 'link-freecode',
+    title: 'freecode',
+    url: 'https://freecode.sh/',
+    description: 'Free AI coding agent built for terminal-first code editing, refactoring, and automated software tasks.',
+    categoryId: 'software-tools',
+    tags: ['Coding Agent', 'Terminal', 'CLI', 'AI Coding', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:25:00.000Z',
+  },
 
   // ==========================================
-  // 9. Curated Web Indexes (6 links)
+  // 9. Curated Web Indexes (7 links)
   // ==========================================
   {
     id: 'link-fmhy',
@@ -1692,6 +1758,17 @@ export const INITIAL_LINKS = [
     isPinned: true,
     clickCount: 0,
     createdAt: '2026-03-03T10:50:00.000Z',
+  },
+  {
+    id: 'link-harley-digital',
+    title: 'Harley.Digital Websites Directory',
+    url: 'https://harley.digital/websites',
+    description: 'Handpicked index of unique, creative, and lesser-known websites, tools, and interactive corners across the internet.',
+    categoryId: 'lists',
+    tags: ['Web Directory', 'Curated Links', 'Discovery', 'Cool Sites', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T12:30:00.000Z',
   },
 
   // ==========================================
