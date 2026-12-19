@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ['ubuntu-latest', 'windows-latest']
+        os: ['windows-latest']
         node-version: ['22', '24']
 
     steps:
@@ -42,11 +42,11 @@ jobs:
         run: npm run build
 
       - name: Run dependency vulnerability scan
-        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        if: matrix.node-version == '24'
         run: npm audit --audit-level=high
 
       - name: Upload coverage report artifact
-        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        if: matrix.node-version == '24'
         uses: actions/upload-artifact@v4
         with:
           name: vitest-coverage

@@ -221,7 +221,7 @@ HubSpace/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/         # Bug report and link/feature suggestion forms
 │   ├── workflows/
-│   │   ├── ci.yml              # Lint, Vitest coverage, build, npm audit (Ubuntu & Windows)
+│   │   ├── ci.yml              # Lint, Vitest coverage, build, npm audit (Windows)
 │   │   ├── deploy.yml          # GitHub Pages auto-deploy on main
 │   │   └── release.yml         # Tag-triggered (v*.*.*) GitHub Release + SHA256SUMS
 │   ├── dependabot.yml          # Weekly npm and GitHub Actions updates
