@@ -207,7 +207,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 1. AI & Machine Learning (29 links)
+  // 1. AI & Machine Learning (31 links)
   // ==========================================
   {
     id: 'link-arena-ai',
@@ -528,9 +528,31 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-19T12:10:00.000Z',
   },
+  {
+    id: 'link-uncensored-ai-pc',
+    title: 'Uncensored AI for your PC',
+    url: 'https://uncensored-ai-pc.pages.dev/',
+    description: 'Curated reference of 20 uncensored and abliterated open-weight local models with VRAM requirements, desktop apps, and offline run commands.',
+    categoryId: 'ai-tools',
+    tags: ['Local LLM', 'Open Weights', 'Offline AI', 'Directory', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:30:00.000Z',
+  },
+  {
+    id: 'link-freebuff',
+    title: 'Freebuff',
+    url: 'https://freebuff.com/',
+    description: 'Free all-in-one AI assistant, terminal/desktop coding agent, document/slide generator, and instant website builder.',
+    categoryId: 'ai-tools',
+    tags: ['AI Assistant', 'Coding Agent', 'Website Builder', 'Chat', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:35:00.000Z',
+  },
 
   // ==========================================
-  // 2. Creative Studio & Design (29 links)
+  // 2. Creative Studio & Design (30 links)
   // ==========================================
   {
     id: 'link-jitter-video',
@@ -851,6 +873,17 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-19T12:15:00.000Z',
   },
+  {
+    id: 'link-whimsical',
+    title: 'Whimsical',
+    url: 'https://whimsical.com/',
+    description: 'Collaborative infinite whiteboard for flowcharts, wireframes, mind maps, and product docs with AI agent integrations and a free tier.',
+    categoryId: 'creative-design',
+    tags: ['Whiteboard', 'Flowcharts', 'Wireframes', 'Diagrams', 'Freemium'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:40:00.000Z',
+  },
 
   // ==========================================
   // 3. Cyber Security & OSINT (20 links)
@@ -1034,7 +1067,7 @@ export const INITIAL_LINKS = [
   {
     id: 'link-sherlockproject-portal',
     title: 'Sherlock Project (Official Portal)',
-    url: 'https://sherlockproject.xyz/',
+    url: 'https://sherlockproject.org/',
     description: 'Official documentation and web portal for the Sherlock Project, the premiere OSINT tool for hunting usernames across 400+ social platforms.',
     categoryId: 'cyber-security',
     tags: ['OSINT', 'Sherlock', 'Username Search', 'Reconnaissance', 'Cybersecurity', 'Investigation'],
@@ -1077,7 +1110,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 4. Education & Coding (21 links)
+  // 4. Education & Coding (23 links)
   // ==========================================
   {
     id: 'link-edx',
@@ -1310,6 +1343,28 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-07T12:00:00.000Z',
   },
+  {
+    id: 'link-codedex',
+    title: 'Codédex',
+    url: 'https://www.codedex.io/',
+    description: 'Gamified interactive coding platform teaching Python, HTML, CSS, and JavaScript through RPG-style quests, XP, and hands-on challenges.',
+    categoryId: 'education-learning',
+    tags: ['Coding', 'Python', 'HTML', 'JavaScript', 'Gamified'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:45:00.000Z',
+  },
+  {
+    id: 'link-ai-for-beginners',
+    title: 'AI For Beginners (Microsoft)',
+    url: 'https://github.com/microsoft/ai-for-beginners',
+    description: 'Open-source 12-week, 24-lesson Microsoft curriculum covering neural networks, computer vision, NLP, PyTorch, and TensorFlow.',
+    categoryId: 'education-learning',
+    tags: ['AI Curriculum', 'Microsoft', 'PyTorch', 'Deep Learning', 'Open Source'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:50:00.000Z',
+  },
 
   // ==========================================
   // 5. Books & Literature (8 links)
@@ -1404,7 +1459,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 6. Presentations & PDF Tools (6 links)
+  // 6. Presentations & PDF Tools (7 links)
   // ==========================================
   {
     id: 'link-gamma',
@@ -1471,6 +1526,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-07T12:20:00.000Z',
+  },
+  {
+    id: 'link-onlydoc',
+    title: 'OnlyDoc',
+    url: 'https://onlydoc.com/',
+    description: 'Free browser-based PDF suite supporting format conversion, document translation, OCR text extraction, compression, and editing.',
+    categoryId: 'presentation-pdf',
+    tags: ['PDF', 'Converter', 'OCR', 'Translate', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T14:55:00.000Z',
   },
 
   // ==========================================
@@ -1544,7 +1610,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 8. Software & GitHub Repos (13 links)
+  // 8. Software & GitHub Repos (17 links)
   // ==========================================
   {
     id: 'link-openalternative',
@@ -1689,9 +1755,53 @@ export const INITIAL_LINKS = [
     clickCount: 0,
     createdAt: '2026-12-19T12:25:00.000Z',
   },
+  {
+    id: 'link-claude-game-studios',
+    title: 'Claude Code Game Studios (GitHub)',
+    url: 'https://github.com/Donchitos/Claude-Code-Game-Studios',
+    description: 'Open-source agent hierarchy turning Claude Code into a full game dev studio with 49 AI agents and 75 workflow skills.',
+    categoryId: 'software-tools',
+    tags: ['Claude Code', 'Game Dev', 'AI Agents', 'GitHub', 'Open Source'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T15:00:00.000Z',
+  },
+  {
+    id: 'link-claude-game-studio-guide',
+    title: 'Claude Game Studio Guide',
+    url: 'https://tonistelk-bot.tonistelk-bot.workers.dev/g/v127-e9c100',
+    description: 'Step-by-step quickstart guide for cloning and prototyping browser games with the 49-agent Claude Code Game Studios workflow.',
+    categoryId: 'software-tools',
+    tags: ['Claude Code', 'Game Dev', 'Guide', 'Workflow', 'CLI'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T15:05:00.000Z',
+  },
+  {
+    id: 'link-jellykit',
+    title: 'Jellykit',
+    url: 'https://jellykit.site/',
+    description: 'Privacy-first collection of 540+ free client-side browser tools spanning PDFs, images, video, design, developer utilities, and data conversion.',
+    categoryId: 'software-tools',
+    tags: ['Web Tools', 'Developer Utilities', 'Client-Side', 'PDF', 'Free'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-19T15:10:00.000Z',
+  },
+  {
+    id: 'link-github-secrets',
+    title: 'GitHub Secrets Guide (AriaCodez)',
+    url: 'https://ariacodez.ai/resources/github-secrets',
+    description: 'Field guide to GitHub URL tricks including GitDiagram, GitIngest, DeepWiki, and GitMCP for turning any repo into diagrams, wikis, or agent context.',
+    categoryId: 'software-tools',
+    tags: ['GitHub', 'Developer Guide', 'GitDiagram', 'DeepWiki', 'AI Agents'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T15:15:00.000Z',
+  },
 
   // ==========================================
-  // 9. Curated Web Indexes (7 links)
+  // 9. Curated Web Indexes (8 links)
   // ==========================================
   {
     id: 'link-fmhy',
@@ -1769,6 +1879,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-19T12:30:00.000Z',
+  },
+  {
+    id: 'link-resourify',
+    title: 'Resourify',
+    url: 'https://resourify.com/',
+    description: 'Curated directory indexing freebies, developer credits, no-card trials, startup perks, and student software offers across tech.',
+    categoryId: 'lists',
+    tags: ['Freebies', 'Developer Credits', 'Student Perks', 'Directory', 'Deals'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-19T15:20:00.000Z',
   },
 
   // ==========================================

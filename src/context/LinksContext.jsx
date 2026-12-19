@@ -3,7 +3,7 @@ import Fuse from 'fuse.js';
 import { INITIAL_CATEGORIES, INITIAL_LINKS } from '../data/linksData';
 import { LinksContext } from './store';
 
-const CURRENT_DATA_VERSION = 'v21_agents_and_curated_finds';
+const CURRENT_DATA_VERSION = 'v22_curated_batch_and_domain_audit';
 
 // Explicitly banned or removed services (paid-only, paywalled, or legacy)
 const BANNED_URL_SUBSTRINGS = [

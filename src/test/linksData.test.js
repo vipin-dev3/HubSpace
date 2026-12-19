@@ -27,7 +27,7 @@ describe('linksData catalog integrity', () => {
   });
 
   it('contains unique link IDs and valid category references', () => {
-    expect(INITIAL_LINKS.length).toBe(160);
+    expect(INITIAL_LINKS.length).toBe(171);
     const linkIds = new Set(INITIAL_LINKS.map((l) => l.id));
     expect(linkIds.size).toBe(INITIAL_LINKS.length);
 
