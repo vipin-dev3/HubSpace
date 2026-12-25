@@ -41,7 +41,7 @@ export default function LinkCardDetailed({ link }) {
         <div className="flex items-start justify-between gap-3 sm:gap-4 mb-4">
           <div className="flex items-start gap-3.5 min-w-0">
             <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center shrink-0">
-              <FaviconImage url={link.url} title={link.title} className="w-5 h-5" />
+              <FaviconImage url={link.url} icon={link.icon} title={link.title} className="w-5 h-5" />
             </div>
 
             <div className="min-w-0">

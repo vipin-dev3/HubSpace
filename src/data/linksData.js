@@ -3,6 +3,14 @@
  * Contains exclusively user-provided links categorized by domain.
  */
 
+import medaidconnectLogo from '../assets/project-logos/medaidconnect.svg';
+import petpulseLogo from '../assets/project-logos/petpulse.svg';
+import omnicalcLogo from '../assets/project-logos/omnicalc.svg';
+import rogLogo from '../assets/project-logos/rog.svg';
+import designvaultLogo from '../assets/project-logos/designvault.svg';
+import keycraftLogo from '../assets/project-logos/keycraft.jpg';
+import drawingArchiveLogo from '../assets/project-logos/drawing-archive.svg';
+
 export const INITIAL_CATEGORIES = [
   {
     id: 'my-projects',
@@ -141,6 +149,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-medaidconnect',
     title: 'MedAidConnect | Emergency Healthcare Crowdfunding',
     url: 'https://mac-web-lake.vercel.app/',
+    icon: medaidconnectLogo,
     description: 'Zero-misuse emergency healthcare crowdfunding platform featuring direct hospital escrow payment protection and blockchain auditing.',
     categoryId: 'my-projects',
     tags: ['Healthcare', 'Crowdfunding', 'Web App', 'Escrow', 'Project'],
@@ -152,6 +161,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-petpulse',
     title: 'PetPulse — Modern Petcare Management Platform',
     url: 'https://vipin-dev3.github.io/PetPulse/',
+    icon: petpulseLogo,
     description: 'Comprehensive petcare management platform with health tracking, activity logging, veterinary records, and companion care workflows.',
     categoryId: 'my-projects',
     tags: ['Petcare', 'Health', 'Dashboard', 'Platform', 'Project'],
@@ -162,7 +172,8 @@ export const INITIAL_LINKS = [
   {
     id: 'link-project-omnicalc',
     title: 'OmniCalc Pro | Computational Instrument',
-    url: 'https://calculatorvip.netlify.app/',
+    url: 'https://omni-calc-pro.netlify.app/',
+    icon: omnicalcLogo,
     description: 'Precision multi-system computational workbench featuring scientific computation, programmer bases, metrology conversion, financial tools, and 2D function plotting.',
     categoryId: 'my-projects',
     tags: ['Calculator', 'Math', 'Scientific', 'Tool', 'Project'],
@@ -174,6 +185,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-rog',
     title: 'ARMOURY CRATE // ROG Gaming Vault',
     url: 'https://vipin-dev3.github.io/ROG/',
+    icon: rogLogo,
     description: 'Immersive Republic of Gamers (ROG) Armoury Crate themed gaming vault, interactive telemetry hardware dashboard, and portal.',
     categoryId: 'my-projects',
     tags: ['Gaming', 'ROG', 'Dashboard', 'Interactive', 'Project'],
@@ -185,6 +197,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-designvault',
     title: 'DesignVault Engine — Editorial Web Design Library',
     url: 'https://designvault.onrender.com/',
+    icon: designvaultLogo,
     description: 'Multi-page editorial web design system, interactive UI component catalog, typography styles, and curated digital design showcase.',
     categoryId: 'my-projects',
     tags: ['Design System', 'UI Library', 'Editorial', 'Web Design', 'Project'],
@@ -196,6 +209,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-keycraft',
     title: 'KeyCraft Arena — Multi-Tier Adaptive Typing',
     url: 'https://key-craft-arena.vercel.app/',
+    icon: keycraftLogo,
     description: 'Adaptive multi-tier typing application dynamically adjusting mechanics, visual aesthetics, and sound feedback across Kids, Youth, and Adult challenge modes.',
     categoryId: 'my-projects',
     tags: ['Typing', 'Game', 'Adaptive UI', 'Skill Training', 'Project'],
@@ -207,6 +221,7 @@ export const INITIAL_LINKS = [
     id: 'link-project-drawing-archive',
     title: 'AVATAR | Fine Art Drawing Archive & Gallery',
     url: 'https://vipin-dev3.github.io/Drawing-Archive/',
+    icon: drawingArchiveLogo,
     description: 'Contemporary fine art gallery archiving hand-drawn pencil artwork, anime ink studies, wildlife graphite portraits, and mythic character illustrations.',
     categoryId: 'my-projects',
     tags: ['Art Gallery', 'Drawing', 'Anime Ink', 'Portfolio', 'Project'],

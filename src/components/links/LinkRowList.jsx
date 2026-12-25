@@ -23,7 +23,7 @@ export default function LinkRowList({ link }) {
     <div className="group rounded-2xl craft-card p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
       <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
         <div className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-well flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-          <FaviconImage url={link.url} title={link.title} className="w-4 h-4" />
+          <FaviconImage url={link.url} icon={link.icon} title={link.title} className="w-4 h-4" />
         </div>
 
         <div className="min-w-0 flex-1">
