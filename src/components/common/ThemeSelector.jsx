@@ -27,7 +27,7 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium surface-well text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus"
+        className="min-h-[44px] md:min-h-[36px] min-w-[44px] md:min-w-0 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium surface-well text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus"
         title={`Current theme: ${activeThemeMeta.name} (${activeThemeMeta.tag})`}
         aria-label="Select color theme"
       >
@@ -64,7 +64,7 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className={`absolute ${
               align === 'right' ? 'right-0' : 'left-0'
-            } mt-2 w-72 z-50 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark overflow-hidden`}
+            } mt-2 w-[min(calc(100vw-2rem),18rem)] z-50 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark overflow-hidden`}
           >
             <div className="px-4 py-3 border-b border-[var(--theme-border)] flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-[-0.02em] text-tier-1">
@@ -76,7 +76,7 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
               </span>
             </div>
 
-            <div className="p-2 max-h-80 overflow-y-auto space-y-1">
+            <div className="p-2 max-h-[min(20rem,65dvh)] overflow-y-auto space-y-1">
               {availableThemes.map((item) => {
                 const isSelected = item.id === theme;
 
@@ -88,7 +88,7 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
                       setTheme(item.id);
                       setIsOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs transition-all duration-200 active:scale-[0.98] studio-focus text-left ${
+                    className={`w-full min-h-[44px] flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs transition-all duration-200 active:scale-[0.98] studio-focus text-left ${
                       isSelected
                         ? 'bg-[var(--theme-surface-well)] font-semibold text-tier-1'
                         : 'text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)]'

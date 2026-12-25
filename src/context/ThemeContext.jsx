@@ -7,12 +7,10 @@ export function ThemeProvider({ children }) {
     try {
       const saved = localStorage.getItem('hubspace_theme');
       if (saved) {
-        // Migration if user had old 'dark' value
         if (saved === 'dark') return 'obsidian';
-        // Validate saved matches one of our themes
         if (THEMES.some((t) => t.id === saved)) return saved;
       }
-      return 'obsidian'; // Default theme
+      return 'obsidian';
     } catch {
       return 'obsidian';
     }
@@ -23,15 +21,21 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-
-    // Apply data-theme attribute for CSS variable switching
     root.setAttribute('data-theme', theme);
+    root.style.backgroundColor = activeThemeMeta.colors.bg;
+    if (document.body) {
+      document.body.style.backgroundColor = activeThemeMeta.colors.bg;
+    }
 
-    // Apply dark class so Tailwind's dark: modifiers continue working
     if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', activeThemeMeta.colors.bg);
     }
 
     try {
@@ -39,16 +43,14 @@ export function ThemeProvider({ children }) {
     } catch (e) {
       console.warn('LocalStorage error saving theme:', e);
     }
-  }, [theme, isDark]);
+  }, [theme, isDark, activeThemeMeta.colors.bg]);
 
-  // Quick cycle through available themes
   const cycleTheme = () => {
     const currentIndex = THEMES.findIndex((t) => t.id === theme);
     const nextIndex = (currentIndex + 1) % THEMES.length;
     setTheme(THEMES[nextIndex].id);
   };
 
-  // Toggle between current dark theme and light theme
   const toggleTheme = () => {
     if (isDark) {
       setTheme('light');

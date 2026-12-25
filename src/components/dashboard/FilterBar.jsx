@@ -48,13 +48,11 @@ export default function FilterBar() {
     return map;
   }, [categories, links]);
 
-  // Current active category metadata
   const activeCategory = useMemo(() => {
     if (selectedCategory === 'all') return null;
     return categories.find((c) => c.id === selectedCategory) || null;
   }, [categories, selectedCategory]);
 
-  // Dismiss dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -70,7 +68,6 @@ export default function FilterBar() {
     };
   }, [isDropdownOpen]);
 
-  // Keyboard shortcuts
   useKeyboardShortcuts({
     onSearchFocus: () => {
       searchInputRef.current?.focus();
@@ -94,10 +91,10 @@ export default function FilterBar() {
   };
 
   return (
-    <div className="mb-8 space-y-4">
+    <div className="mb-6 sm:mb-8 space-y-4">
       {/* 1. Command Search Bar & Category Dropdown */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        {/* Search Input */}
+        {/* Search Input (16px on mobile to prevent browser zoom) */}
         <div className="relative flex-1 group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-tier-3 group-focus-within:text-[var(--theme-accent)] transition-colors duration-200">
             <Search className="w-4 h-4" />
@@ -105,14 +102,19 @@ export default function FilterBar() {
 
           <input
             ref={searchInputRef}
-            type="text"
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search bookmarks, domains, tags, or topics... (Press '/' to focus)"
-            className="w-full pl-11 pr-28 py-3 text-sm rounded-2xl craft-panel text-tier-1 placeholder:text-[var(--theme-text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)]/30 focus:border-[var(--theme-accent)] transition-all duration-200"
+            placeholder="Search bookmarks, domains, tags, or topics..."
+            aria-label="Search bookmarks, domains, tags, or topics"
+            className={`w-full min-h-[48px] pl-11 ${
+              searchQuery ? 'pr-14 sm:pr-28' : 'pr-4 sm:pr-14'
+            } py-3 text-base sm:text-sm rounded-2xl craft-panel text-tier-1 placeholder:text-[var(--theme-text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)]/30 focus:border-[var(--theme-accent)] transition-all duration-200`}
           />
 
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center gap-2">
+          <div className="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center gap-1.5">
             {searchQuery ? (
               <>
                 <span className="hidden sm:inline-flex text-[11px] font-mono tabular-nums font-medium px-2 py-0.5 rounded-lg bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)]">
@@ -121,10 +123,11 @@ export default function FilterBar() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="p-1.5 rounded-lg text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
+                  className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] p-1.5 rounded-lg text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] flex items-center justify-center transition-all duration-200 active:scale-[0.98] studio-focus"
                   title="Clear search (Esc)"
+                  aria-label="Clear search"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 </button>
               </>
             ) : (
@@ -140,7 +143,7 @@ export default function FilterBar() {
           <button
             type="button"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className={`w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm font-medium craft-panel transition-all duration-200 active:scale-[0.98] studio-focus ${
+            className={`w-full sm:w-auto min-h-[48px] flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-base sm:text-sm font-medium craft-panel transition-all duration-200 active:scale-[0.98] studio-focus ${
               isDropdownOpen || selectedCategory !== 'all'
                 ? 'border-[var(--theme-accent)] text-tier-1 ring-2 ring-[var(--theme-accent)]/20'
                 : 'text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)]'
@@ -160,7 +163,7 @@ export default function FilterBar() {
                 )}
               </div>
 
-              <span className="truncate max-w-[180px]">
+              <span className="truncate max-w-[200px] sm:max-w-[180px]">
                 {activeCategory ? activeCategory.name : 'All Categories'}
               </span>
 
@@ -170,7 +173,7 @@ export default function FilterBar() {
             </div>
 
             <ChevronDown
-              className={`w-4 h-4 text-tier-3 transition-transform duration-200 ${
+              className={`w-4 h-4 text-tier-3 transition-transform duration-200 shrink-0 ${
                 isDropdownOpen ? 'rotate-180' : ''
               }`}
               style={isDropdownOpen ? { color: 'var(--theme-accent)' } : undefined}
@@ -187,11 +190,11 @@ export default function FilterBar() {
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute right-0 mt-2 w-full sm:w-80 z-50 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark overflow-hidden"
               >
-                <div className="p-2 max-h-96 overflow-y-auto space-y-1">
+                <div className="p-2 max-h-[min(24rem,60dvh)] overflow-y-auto space-y-1">
                   <button
                     type="button"
                     onClick={() => handleSelectCategory('all')}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus ${
+                    className={`w-full min-h-[44px] flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs sm:text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus ${
                       selectedCategory === 'all'
                         ? 'bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] font-semibold'
                         : 'text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)]'
@@ -223,7 +226,7 @@ export default function FilterBar() {
                         key={cat.id}
                         type="button"
                         onClick={() => handleSelectCategory(cat.id)}
-                        className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus ${
+                        className={`w-full min-h-[44px] flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus ${
                           isSelected
                             ? 'bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] font-semibold'
                             : 'text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)]'
@@ -252,16 +255,16 @@ export default function FilterBar() {
         </div>
       </div>
 
-      {/* 2. Neutral Category Pill Rail (Focal Accent on Active State Only) */}
+      {/* 2. Neutral Category Pill Rail (smooth horizontal touch scroll) */}
       <div className="relative">
         <div
           ref={categoryScrollRef}
-          className="flex items-center gap-2 overflow-x-auto pb-2 pt-0.5 no-scrollbar scroll-smooth"
+          className="flex items-center gap-2 overflow-x-auto pb-2 pt-0.5 no-scrollbar scroll-smooth scroll-x-smooth"
         >
           <button
             type="button"
             onClick={() => handleSelectCategory('all')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-2 ${
+            className={`min-h-[44px] md:min-h-[36px] px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-2 ${
               selectedCategory === 'all'
                 ? 'btn-focal'
                 : 'craft-panel text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)]'
@@ -289,7 +292,7 @@ export default function FilterBar() {
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-2 ${
+                className={`min-h-[44px] md:min-h-[36px] px-3.5 py-2 rounded-xl text-xs font-medium shrink-0 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-2 ${
                   isSelected
                     ? 'btn-focal'
                     : 'craft-panel text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)]'
@@ -305,7 +308,7 @@ export default function FilterBar() {
                       : 'text-tier-3'
                   }`}
                 />
-                <span className="truncate max-w-[140px]">{cat.name}</span>
+                <span className="truncate max-w-[150px]">{cat.name}</span>
                 <span
                   className={`text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-md ${
                     isSelected
@@ -322,7 +325,7 @@ export default function FilterBar() {
       </div>
 
       {/* 3. Filter Status & Accordion Controls */}
-      <div className="flex items-center justify-between gap-4 flex-wrap pt-1 text-xs">
+      <div className="flex items-center justify-between gap-3 flex-wrap pt-1 text-xs">
         <div className="flex items-center gap-2 flex-wrap">
           {hasActiveFilters ? (
             <>
@@ -331,45 +334,48 @@ export default function FilterBar() {
               </span>
 
               {searchQuery && (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] text-xs font-medium">
+                <div className="flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-lg bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] text-xs font-medium">
                   <span>"{searchQuery}"</span>
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                    className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
                     title="Clear query"
+                    aria-label="Clear search query"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               )}
 
               {selectedCategory !== 'all' && activeCategory && (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] text-xs font-medium">
+                <div className="flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-lg bg-[var(--theme-accent-subtle)] text-[var(--theme-accent)] text-xs font-medium">
                   <CategoryIcon name={activeCategory.icon} className="w-3 h-3" />
                   <span>{activeCategory.name}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedCategory('all')}
-                    className="p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                    className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
                     title="Show all categories"
+                    aria-label="Clear category filter"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               )}
 
               {selectedTag && (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg surface-well text-tier-2 text-xs font-mono">
+                <div className="flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-lg surface-well text-tier-2 text-xs font-mono">
                   <Tag className="w-3 h-3" />
                   <span>#{selectedTag}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedTag(null)}
-                    className="p-0.5 rounded hover:text-[var(--theme-text-1)] transition-colors"
+                    className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:text-[var(--theme-text-1)] transition-colors"
                     title="Remove tag filter"
+                    aria-label="Clear tag filter"
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               )}
@@ -377,10 +383,10 @@ export default function FilterBar() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="flex items-center gap-1 text-xs text-tier-3 hover:text-[var(--theme-text-1)] underline underline-offset-4 ml-1 transition-colors duration-200 active:scale-[0.98]"
+                className="min-h-[36px] px-2 flex items-center gap-1.5 text-xs text-tier-3 hover:text-[var(--theme-text-1)] underline underline-offset-4 transition-colors duration-200 active:scale-[0.98] studio-focus rounded-lg"
                 title="Reset all filters"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
               </button>
             </>
@@ -391,11 +397,11 @@ export default function FilterBar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 ml-auto">
+        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
           <button
             type="button"
             onClick={() => setAllCategoriesCollapse(false)}
-            className="px-2.5 py-1 rounded-lg text-xs text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] font-medium flex items-center gap-1 transition-all duration-200 active:scale-[0.98] studio-focus"
+            className="min-h-[40px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] font-medium flex items-center gap-1 transition-all duration-200 active:scale-[0.98] studio-focus"
             title="Expand all categories"
           >
             <ChevronDown className="w-3.5 h-3.5" />
@@ -405,7 +411,7 @@ export default function FilterBar() {
           <button
             type="button"
             onClick={() => setAllCategoriesCollapse(true)}
-            className="px-2.5 py-1 rounded-lg text-xs text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] font-medium flex items-center gap-1 transition-all duration-200 active:scale-[0.98] studio-focus"
+            className="min-h-[40px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] font-medium flex items-center gap-1 transition-all duration-200 active:scale-[0.98] studio-focus"
             title="Collapse all categories"
           >
             <ChevronUp className="w-3.5 h-3.5" />

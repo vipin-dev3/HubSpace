@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/dashboard/Header';
 import StatsOverview from './components/dashboard/StatsOverview';
 import FilterBar from './components/dashboard/FilterBar';
@@ -38,70 +39,71 @@ export default function App() {
       return categories.filter((cat) => cat.id === selectedCategory);
     }
 
-    // "all": show categories that have matching links
     return categories.filter((cat) => (linksByCategory[cat.id]?.length || 0) > 0);
   }, [categories, selectedCategory, linksByCategory]);
 
   if (!isAuthenticated) {
-    return <LoginPage />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <LoginPage />
+      </MotionConfig>
+    );
   }
 
   return (
-    <div className="min-h-screen flex flex-col theme-canvas relative">
-      {/* Subtle Architectural Dot Field & Soft Studio Ambient Light */}
-      <div className="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40 dark:opacity-50" />
-      <div className="ambient-light-cone" />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-[100dvh] flex flex-col theme-canvas relative">
+        {/* Subtle Architectural Dot Field & Soft Studio Ambient Light */}
+        <div className="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40 dark:opacity-50" />
+        <div className="ambient-light-cone" />
 
-      {/* Header */}
-      <Header />
+        {/* Header & Mobile Thumb Dock */}
+        <Header />
 
-      {/* Main Content Area (8px spacing rhythm) */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
-        {/* Top Metrics Bar */}
-        <StatsOverview />
+        {/* Main Content Area */}
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-8 md:pb-16">
+          <StatsOverview />
+          <FilterBar />
 
-        {/* Command Search Bar & Category Navigation */}
-        <FilterBar />
+          {filteredLinks.length === 0 || visibleCategories.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <div className="space-y-6 sm:space-y-8">
+              {visibleCategories.map((category) => (
+                <CategorySection
+                  key={category.id}
+                  category={category}
+                  links={linksByCategory[category.id] || []}
+                />
+              ))}
+            </div>
+          )}
+        </main>
 
-        {/* Categorized Sections */}
-        {filteredLinks.length === 0 || visibleCategories.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <div className="space-y-8">
-            {visibleCategories.map((category) => (
-              <CategorySection
-                key={category.id}
-                category={category}
-                links={linksByCategory[category.id] || []}
-              />
-            ))}
+        {/* Studio Footer (extra bottom clearance for mobile thumb dock) */}
+        <footer className="relative z-10 border-t border-[var(--theme-border)] pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-6 text-xs craft-panel">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3">
+              <span className="font-semibold text-tier-1 tracking-[-0.03em]">HubSpace</span>
+              <span className="text-tier-3">/</span>
+              <span className="text-[11px] text-tier-2">Curated Web & Developer Directory</span>
+            </div>
+            <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums text-tier-3">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Local Vault
+              </span>
+              <span>/</span>
+              <span>Zero Tracking</span>
+            </div>
           </div>
-        )}
-      </main>
+        </footer>
 
-      {/* Studio Footer */}
-      <footer className="relative z-10 border-t border-[var(--theme-border)] py-6 text-xs craft-panel">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold text-tier-1 tracking-[-0.03em]">HubSpace</span>
-            <span className="text-tier-3">/</span>
-            <span className="text-[11px] text-tier-2">Curated Web & Developer Directory</span>
-          </div>
-          <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums text-tier-3">
-            <span className="inline-flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              Local Vault
-            </span>
-            <span>/</span>
-            <span>Zero Tracking</span>
-          </div>
-        </div>
-      </footer>
-
-      {/* Modals & Floating Overlays */}
-      <AddEditLinkModal />
-      <ImportExportModal />
-      <ToastContainer />
-    </div>
+        {/* Modals & Floating Overlays */}
+        <AddEditLinkModal />
+        <ImportExportModal />
+        <ToastContainer />
+      </div>
+    </MotionConfig>
   );
 }

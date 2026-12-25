@@ -7,6 +7,9 @@ import {
   RotateCcw,
   FileJson,
   AlertTriangle,
+  WrapText,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { useLinks } from '../../hooks/useContexts';
 
@@ -19,12 +22,15 @@ export default function ImportExportModal() {
     resetToDefaultData,
     links,
     categories,
+    addToast,
   } = useLinks();
 
   const isOpen = modalState.importExportOpen;
   const [activeTab, setActiveTab] = useState('backup');
   const [importMode, setImportMode] = useState('merge');
   const [jsonText, setJsonText] = useState('');
+  const [wrapJson, setWrapJson] = useState(true);
+  const [copiedJson, setCopiedJson] = useState(false);
   const [fileError, setFileError] = useState('');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const fileInputRef = useRef(null);
@@ -61,6 +67,14 @@ export default function ImportExportModal() {
     reader.readAsText(file);
   };
 
+  const handleCopyJson = () => {
+    if (!jsonText.trim()) return;
+    navigator.clipboard.writeText(jsonText);
+    setCopiedJson(true);
+    addToast('JSON copied to clipboard', 'success');
+    setTimeout(() => setCopiedJson(false), 1800);
+  };
+
   const handleExecuteImport = () => {
     if (!jsonText.trim()) {
       setFileError('Please paste JSON data or select a file first.');
@@ -79,7 +93,7 @@ export default function ImportExportModal() {
   };
 
   const tabButtonClass = (isActive) =>
-    `flex-1 py-2 text-xs font-medium rounded-lg transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-1.5 ${
+    `min-h-[44px] sm:min-h-0 flex-1 py-2 text-xs font-medium rounded-lg transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-1.5 ${
       isActive
         ? 'bg-[var(--theme-card)] text-tier-1 shadow-fine border border-[var(--theme-border)] font-semibold'
         : 'text-tier-3 hover:text-[var(--theme-text-1)] border border-transparent'
@@ -87,43 +101,47 @@ export default function ImportExportModal() {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleClose}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-black/55 backdrop-blur-sm transition-opacity"
         />
 
-        {/* Modal Window */}
+        {/* Responsive Sheet / Dialog */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 10 }}
+          initial={{ opacity: 0, scale: 0.98, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 10 }}
+          exit={{ opacity: 0, scale: 0.98, y: 20 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-lg rounded-2xl craft-card hairline-sheen shadow-elevated dark:shadow-elevated-dark p-6 sm:p-8 z-10 my-auto"
+          className="relative w-full max-w-lg rounded-t-3xl sm:rounded-2xl craft-card hairline-sheen shadow-elevated dark:shadow-elevated-dark p-6 safe-bottom-sheet sm:p-8 z-10 max-h-[92dvh] overflow-y-auto"
         >
+          {/* Mobile Sheet Handle */}
+          <div className="w-10 h-1 rounded-full bg-[var(--theme-border-hover)] mx-auto mb-5 sm:hidden" />
+
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--theme-border)] mb-6">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center text-tier-2">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center text-tier-2 shrink-0">
                 <FileJson className="w-4 h-4" />
               </div>
-              <div>
-                <h3 className="text-base font-semibold text-tier-1 tracking-[-0.03em]">
+              <div className="min-w-0">
+                <h3 className="text-fluid-heading font-semibold text-tier-1 tracking-[-0.03em] truncate">
                   Directory Data & Sync
                 </h3>
-                <p className="text-[11px] font-mono text-tier-3 mt-0.5">
+                <p className="text-[11px] font-mono text-tier-3 mt-0.5 truncate">
                   Export, import, or synchronize bookmarks
                 </p>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={handleClose}
-              className="p-2 rounded-xl text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
+              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] p-2 rounded-xl text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] flex items-center justify-center transition-all duration-200 active:scale-[0.98] studio-focus shrink-0"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -169,7 +187,7 @@ export default function ImportExportModal() {
 
               <button
                 onClick={exportBookmarks}
-                className="btn-focal w-full py-2.5 rounded-xl font-medium text-xs flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] studio-focus"
+                className="btn-focal w-full min-h-[44px] py-2.5 rounded-xl font-medium text-xs flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] studio-focus"
               >
                 <Download className="w-4 h-4" />
                 <span>Download JSON Archive</span>
@@ -191,7 +209,7 @@ export default function ImportExportModal() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-5 border border-dashed border-[var(--theme-border)] hover:border-[var(--theme-accent)] rounded-xl text-center flex flex-col items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.98] studio-focus cursor-pointer surface-well"
+                  className="w-full min-h-[88px] py-5 border border-dashed border-[var(--theme-border)] hover:border-[var(--theme-accent)] rounded-xl text-center flex flex-col items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.98] studio-focus cursor-pointer surface-well"
                 >
                   <Upload className="w-5 h-5 text-tier-3" />
                   <span className="text-xs font-medium text-tier-1">
@@ -202,15 +220,46 @@ export default function ImportExportModal() {
               </div>
 
               <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-tier-3">
+                    Archive JSON
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setWrapJson((prev) => !prev)}
+                      className="min-h-[32px] px-2.5 py-1 rounded-lg surface-well text-[11px] font-mono text-tier-2 hover:text-[var(--theme-text-1)] inline-flex items-center gap-1.5 transition-colors"
+                      title="Toggle line wrapping"
+                    >
+                      <WrapText className="w-3 h-3" />
+                      <span>{wrapJson ? 'Wrap' : 'Scroll'}</span>
+                    </button>
+                    {jsonText.trim() && (
+                      <button
+                        type="button"
+                        onClick={handleCopyJson}
+                        className="min-h-[32px] px-2.5 py-1 rounded-lg surface-well text-[11px] font-mono text-tier-2 hover:text-[var(--theme-text-1)] inline-flex items-center gap-1.5 transition-colors"
+                        title="Copy JSON"
+                      >
+                        {copiedJson ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedJson ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 <textarea
                   value={jsonText}
                   onChange={(e) => {
                     setJsonText(e.target.value);
                     if (fileError) setFileError('');
                   }}
-                  rows={3}
+                  rows={4}
+                  wrap={wrapJson ? 'soft' : 'off'}
                   placeholder='{"categories": [...], "links": [...]}'
-                  className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs surface-input placeholder:text-[var(--theme-text-3)] resize-none"
+                  className={`w-full px-3.5 py-2.5 rounded-xl font-mono text-base sm:text-xs surface-input placeholder:text-[var(--theme-text-3)] resize-none ${
+                    wrapJson ? 'whitespace-pre-wrap' : 'whitespace-pre overflow-x-auto scroll-x-smooth'
+                  }`}
                 />
                 {fileError && <p className="text-xs text-rose-500 mt-1.5">{fileError}</p>}
               </div>
@@ -219,27 +268,27 @@ export default function ImportExportModal() {
                 <span className="text-[10px] font-medium uppercase tracking-wider text-tier-3 block">
                   Collision Strategy
                 </span>
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-tier-2">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                  <label className="min-h-[44px] sm:min-h-0 flex items-center gap-2.5 cursor-pointer text-xs text-tier-2">
                     <input
                       type="radio"
                       name="importMode"
                       value="merge"
                       checked={importMode === 'merge'}
                       onChange={() => setImportMode('merge')}
-                      className="accent-[var(--theme-accent)]"
+                      className="w-4 h-4 accent-[var(--theme-accent)]"
                     />
                     <span>Merge (combine)</span>
                   </label>
 
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-tier-2">
+                  <label className="min-h-[44px] sm:min-h-0 flex items-center gap-2.5 cursor-pointer text-xs text-tier-2">
                     <input
                       type="radio"
                       name="importMode"
                       value="replace"
                       checked={importMode === 'replace'}
                       onChange={() => setImportMode('replace')}
-                      className="accent-[var(--theme-accent)]"
+                      className="w-4 h-4 accent-[var(--theme-accent)]"
                     />
                     <span>Replace all</span>
                   </label>
@@ -249,7 +298,7 @@ export default function ImportExportModal() {
               <button
                 onClick={handleExecuteImport}
                 disabled={!jsonText.trim()}
-                className={`w-full py-2.5 rounded-xl font-medium text-xs transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2 ${
+                className={`w-full min-h-[44px] py-2.5 rounded-xl font-medium text-xs transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2 ${
                   jsonText.trim()
                     ? 'btn-focal'
                     : 'surface-well text-tier-3 cursor-not-allowed'
@@ -281,7 +330,7 @@ export default function ImportExportModal() {
               {!showResetConfirm ? (
                 <button
                   onClick={() => setShowResetConfirm(true)}
-                  className="w-full py-2.5 rounded-xl font-medium text-xs text-rose-500 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2"
+                  className="w-full min-h-[44px] py-2.5 rounded-xl font-medium text-xs text-rose-500 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Restore Factory Defaults</span>
@@ -290,13 +339,13 @@ export default function ImportExportModal() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowResetConfirm(false)}
-                    className="flex-1 py-2.5 rounded-xl text-xs font-medium text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
+                    className="flex-1 min-h-[44px] py-2.5 rounded-xl text-xs font-medium text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleExecuteReset}
-                    className="flex-1 py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all duration-200 active:scale-[0.98] studio-focus shadow-sm"
+                    className="flex-1 min-h-[44px] py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all duration-200 active:scale-[0.98] studio-focus shadow-sm"
                   >
                     Confirm Reset
                   </button>
