@@ -43,8 +43,8 @@ describe('HubSpace App integration', () => {
 
     // Dashboard unlocked (wait for 200ms login simulation delay)
     expect(await screen.findByText('Total Nodes')).toBeInTheDocument();
-    expect(screen.getAllByText('171').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('13').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('176').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('14').length).toBeGreaterThan(0);
     expect(screen.getAllByText('My Projects').length).toBeGreaterThan(0);
 
     // Search filtering

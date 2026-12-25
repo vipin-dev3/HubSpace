@@ -122,6 +122,15 @@ export const INITIAL_CATEGORIES = [
     badgeClass: 'bg-orange-500/10 text-orange-400 border-orange-500/20 dark:text-orange-300',
     glowColor: 'rgba(249, 115, 22, 0.25)',
   },
+  {
+    id: 'ui-libraries',
+    name: 'UI Components & Libraries',
+    description: 'Animated React, Tailwind CSS, shadcn/ui, and open-source UI component collections ready to copy and customize.',
+    icon: 'Layers',
+    color: 'sky',
+    badgeClass: 'bg-sky-500/10 text-sky-400 border-sky-500/20 dark:text-sky-300',
+    glowColor: 'rgba(14, 165, 233, 0.25)',
+  },
 ];
 
 export const INITIAL_LINKS = [
@@ -2056,5 +2065,64 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-02-25T19:00:00.000Z',
+  },
+
+  // ==========================================
+  // 13. UI Components & Libraries (5 links)
+  // ==========================================
+  {
+    id: 'link-vengeance-ui',
+    title: 'Vengeance UI',
+    url: 'https://www.vengenceui.com/',
+    description: 'Open-source library of animated React UI components, micro-interactions, and modern landing page blocks.',
+    categoryId: 'ui-libraries',
+    tags: ['React', 'UI Components', 'Animation', 'Open Source', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-25T09:00:00.000Z',
+  },
+  {
+    id: 'link-animate-ui',
+    title: 'Animate UI',
+    url: 'https://animate-ui.com/',
+    description: 'Open-source drop-in animated primitives for Radix UI, Base UI, React Aria, and shadcn/ui built with Motion.',
+    categoryId: 'ui-libraries',
+    tags: ['shadcn/ui', 'React', 'Motion', 'Animation', 'Open Source'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-25T09:05:00.000Z',
+  },
+  {
+    id: 'link-uiverse',
+    title: 'Uiverse',
+    url: 'https://uiverse.io/',
+    description: 'Community-built open-source galaxy of free HTML, CSS, and Tailwind UI elements including buttons, cards, toggles, and loaders.',
+    categoryId: 'ui-libraries',
+    tags: ['CSS', 'Tailwind CSS', 'HTML', 'Open Source', 'UI Elements'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-25T09:10:00.000Z',
+  },
+  {
+    id: 'link-forgeui',
+    title: 'ForgeUI',
+    url: 'https://forgeui.in/',
+    description: 'Copy-paste React, Tailwind CSS, and shadcn/ui animated components, marketing blocks, illustrations, and templates.',
+    categoryId: 'ui-libraries',
+    tags: ['React', 'Tailwind CSS', 'shadcn/ui', 'Blocks', 'Freemium'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-25T09:15:00.000Z',
+  },
+  {
+    id: 'link-uilora',
+    title: 'Uilora',
+    url: 'https://www.uilora.com/',
+    description: 'Collection of 550+ animated Next.js and React Native UI components with MCP support and a generous permanent free tier.',
+    categoryId: 'ui-libraries',
+    tags: ['Next.js', 'React Native', 'UI Components', 'Animation', 'Freemium'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-25T09:20:00.000Z',
   },
 ];

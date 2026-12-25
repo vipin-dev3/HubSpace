@@ -14,7 +14,7 @@ const BANNED_DOMAINS = [
 
 describe('linksData catalog integrity', () => {
   it('contains expected categories with unique IDs and metadata', () => {
-    expect(INITIAL_CATEGORIES.length).toBe(13);
+    expect(INITIAL_CATEGORIES.length).toBe(14);
     const categoryIds = new Set(INITIAL_CATEGORIES.map((c) => c.id));
     expect(categoryIds.size).toBe(INITIAL_CATEGORIES.length);
 
@@ -27,7 +27,7 @@ describe('linksData catalog integrity', () => {
   });
 
   it('contains unique link IDs and valid category references', () => {
-    expect(INITIAL_LINKS.length).toBe(171);
+    expect(INITIAL_LINKS.length).toBe(176);
     const linkIds = new Set(INITIAL_LINKS.map((l) => l.id));
     expect(linkIds.size).toBe(INITIAL_LINKS.length);
 

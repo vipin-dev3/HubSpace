@@ -144,7 +144,7 @@ describe('LinksProvider & useLinks', () => {
     act(() => {
       result.current.resetToDefaultData();
     });
-    expect(result.current.links.length).toBe(171);
+    expect(result.current.links.length).toBe(176);
   });
 
   it('exports bookmarks cleanly via Blob download', () => {
