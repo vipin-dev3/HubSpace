@@ -20,9 +20,9 @@ export default function LinkCardCompact({ link }) {
   };
 
   return (
-    <div className="group relative rounded-xl craft-card p-2.5 sm:p-3 flex items-center justify-between gap-2.5 transition-all">
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
-        <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center shrink-0">
+    <div className="group relative rounded-2xl craft-card p-4 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
+        <div className="w-8 h-8 rounded-xl surface-well flex items-center justify-center shrink-0">
           <FaviconImage url={link.url} title={link.title} className="w-4 h-4" />
         </div>
         <div className="min-w-0 flex-1">
@@ -31,31 +31,28 @@ export default function LinkCardCompact({ link }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => incrementClick(link.id)}
-            className="text-xs font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1 truncate leading-tight group/link"
+            className="text-xs font-semibold tracking-[-0.02em] text-tier-1 hover:text-[var(--theme-accent)] flex items-center gap-1 truncate leading-snug transition-colors duration-200 studio-focus rounded group/link"
           >
             <span className="truncate">{link.title}</span>
-            <ArrowUpRight className="w-3 h-3 text-slate-400 group-hover/link:text-blue-500 opacity-0 group-hover/link:opacity-100 transition-opacity shrink-0" />
+            <ArrowUpRight className="w-3 h-3 text-tier-3 group-hover/link:text-[var(--theme-accent)] opacity-0 group-hover/link:opacity-100 transition-opacity duration-200 shrink-0" />
           </a>
-          <p className="text-[10px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
+          <p className="text-[11px] font-mono text-tier-3 truncate mt-0.5">
             {domain}
           </p>
         </div>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex items-center gap-0.5 shrink-0">
-        <button
-          onClick={handleCopy}
-          className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
-          title="Copy URL"
-        >
-          {copied ? (
-            <Check className="w-3 h-3 text-emerald-500 stroke-[2.5]" />
-          ) : (
-            <Copy className="w-3 h-3" />
-          )}
-        </button>
-      </div>
+      <button
+        onClick={handleCopy}
+        className="p-1.5 rounded-lg text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus shrink-0"
+        title="Copy URL"
+      >
+        {copied ? (
+          <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5]" />
+        ) : (
+          <Copy className="w-3.5 h-3.5" />
+        )}
+      </button>
     </div>
   );
 }

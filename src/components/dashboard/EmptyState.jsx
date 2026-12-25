@@ -21,25 +21,25 @@ export default function EmptyState() {
   };
 
   return (
-    <div className="py-16 px-4 text-center max-w-sm mx-auto">
-      <div className="w-12 h-12 mx-auto mb-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 flex items-center justify-center">
+    <div className="py-16 px-8 text-center max-w-md mx-auto rounded-2xl craft-card">
+      <div className="w-14 h-14 mx-auto mb-6 rounded-2xl surface-well text-tier-2 flex items-center justify-center">
         <SearchX className="w-6 h-6" />
       </div>
 
-      <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1 tracking-tight">
+      <h3 className="text-lg font-semibold text-tier-1 mb-2 tracking-[-0.03em]">
         No Matching Resources Found
       </h3>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-5">
+      <p className="text-xs text-tier-2 leading-relaxed mb-6">
         {searchQuery
-          ? `No bookmarks match "${searchQuery}". Check the spelling or reset active filters.`
+          ? `No bookmarks match "${searchQuery}". Try another keyword or reset your filters.`
           : 'No bookmarks exist for the currently selected filter.'}
       </p>
 
-      <div className="flex items-center justify-center gap-2.5">
+      <div className="flex items-center justify-center gap-3">
         <button
           onClick={handleClearFilters}
-          className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-[#121622] hover:bg-slate-50 dark:hover:bg-[#181d2d] border border-slate-200 dark:border-white/[0.08] transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl text-xs font-medium text-tier-2 hover:text-[var(--theme-text-1)] surface-well hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-1.5"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset Filters</span>
@@ -47,7 +47,7 @@ export default function EmptyState() {
 
         <button
           onClick={handleOpenAddModal}
-          className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-slate-900 hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-500 dark:hover:text-white transition-colors flex items-center gap-1.5 shadow-sm"
+          className="btn-focal px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-1.5"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add New Node</span>

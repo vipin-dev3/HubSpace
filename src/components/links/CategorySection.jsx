@@ -24,63 +24,51 @@ export default function CategorySection({ category, links }) {
   };
 
   return (
-    <section className="mb-8 group/section">
-      {/* Category Section Header */}
+    <section className="group/section">
+      {/* Category Header */}
       <div
         onClick={() => toggleCategoryCollapse(category.id)}
-        className={`flex items-center justify-between p-3.5 sm:p-4 rounded-xl craft-panel cursor-pointer select-none transition-all duration-150 mb-3 ${
-          isSpecial
-            ? 'border-amber-500/40 dark:border-amber-500/30 bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.02] to-transparent shadow-[0_0_25px_-10px_rgba(245,158,11,0.25)] hover:border-amber-500/60 dark:hover:border-amber-400/50'
-            : 'hover:border-slate-300 dark:hover:border-white/20'
-        }`}
+        className="flex items-center justify-between p-5 sm:p-6 rounded-2xl craft-panel hover:border-[var(--theme-border-hover)] cursor-pointer select-none transition-all duration-200 mb-4"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          {/* Tonal Category Emblem */}
-          <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-              isSpecial
-                ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm'
-                : 'bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
-            }`}
-          >
-            <CategoryIcon name={category.icon} className="w-4 h-4" />
+        <div className="flex items-center gap-4 min-w-0">
+          {/* Neutral Studio Emblem */}
+          <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center shrink-0 text-tier-2">
+            <CategoryIcon
+              name={category.icon}
+              className={`w-4 h-4 ${isSpecial ? 'text-amber-500' : ''}`}
+            />
           </div>
 
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate tracking-tight">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-base sm:text-lg font-semibold text-tier-1 truncate tracking-[-0.03em]">
                 {category.name}
               </h2>
-              {isSpecial && (
-                <span className="hidden xs:inline-flex items-center text-[9px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
-                  Personal Showcase
-                </span>
-              )}
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06] shrink-0">
+              <span className="text-[11px] font-mono tabular-nums font-medium px-2 py-0.5 rounded-lg surface-well text-tier-3 shrink-0">
                 {links.length}
               </span>
             </div>
             {category.description && (
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+              <p className="text-xs text-tier-2 truncate hidden sm:block mt-0.5">
                 {category.description}
               </p>
             )}
           </div>
         </div>
 
-        {/* Right side actions: Add Link and Expand/Collapse chevron */}
+        {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleAddLinkToCategory}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition-colors border border-transparent hover:border-blue-500/20"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] border border-transparent hover:border-[var(--theme-border)] transition-all duration-200 active:scale-[0.98] studio-focus"
             title={`Add link to ${category.name}`}
           >
             <Plus className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline text-[11px]">Add</span>
+            <span className="hidden sm:inline">Add</span>
           </button>
 
           <div
-            className={`p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-transform duration-200 ${
+            className={`p-1.5 rounded-lg text-tier-3 transition-transform duration-200 ${
               isCollapsed ? '-rotate-90' : 'rotate-0'
             }`}
           >
@@ -97,35 +85,37 @@ export default function CategorySection({ category, links }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: 'easeInOut' }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
             {links.length === 0 ? (
-              <div className="p-6 rounded-xl border border-dashed border-slate-200 dark:border-white/[0.08] text-center bg-slate-50/50 dark:bg-white/[0.01]">
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">
+              <div className="p-8 rounded-2xl border border-dashed border-[var(--theme-border)] text-center surface-well">
+                <p className="text-xs text-tier-2 mb-3">
                   No bookmarks matching your filters in this category.
                 </p>
                 <button
                   onClick={handleAddLinkToCategory}
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium inline-flex items-center gap-1"
+                  className="text-xs font-medium inline-flex items-center gap-1.5 hover:underline transition-all duration-200 active:scale-[0.98] studio-focus"
+                  style={{ color: 'var(--theme-accent)' }}
                 >
-                  <Plus className="w-3.5 h-3.5" /> Add a link here
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add a link here</span>
                 </button>
               </div>
             ) : viewMode === 'detailed' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                 {links.map((link) => (
                   <LinkCardDetailed key={link.id} link={link} />
                 ))}
               </div>
             ) : viewMode === 'compact' ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {links.map((link) => (
                   <LinkCardCompact key={link.id} link={link} />
                 ))}
               </div>
             ) : (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {links.map((link) => (
                   <LinkRowList key={link.id} link={link} category={category} />
                 ))}

@@ -7,7 +7,7 @@ export default function ToastContainer() {
   const { toasts, removeToast } = useLinks();
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
       <AnimatePresence>
         {toasts.map((toast) => {
           const isSuccess = toast.type === 'success';
@@ -18,20 +18,24 @@ export default function ToastContainer() {
               key={toast.id}
               initial={{ opacity: 0, y: 12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.12 } }}
-              transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="pointer-events-auto flex items-center justify-between p-3 rounded-xl shadow-elevated dark:shadow-elevated-dark bg-slate-900 text-white dark:bg-[#121622] dark:text-slate-100 border border-slate-800 dark:border-white/[0.1] backdrop-blur-md"
+              exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.14 } }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-auto flex items-center justify-between p-4 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark"
             >
-              <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                {isSuccess && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                {isError && <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />}
-                {!isSuccess && !isError && <Info className="w-4 h-4 text-blue-400 shrink-0" />}
-                <p className="text-xs font-medium leading-tight truncate">{toast.message}</p>
+              <div className="flex items-center gap-3 min-w-0 pr-2">
+                {isSuccess && <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />}
+                {isError && <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />}
+                {!isSuccess && !isError && (
+                  <Info className="w-4 h-4 shrink-0" style={{ color: 'var(--theme-accent)' }} />
+                )}
+                <p className="text-xs font-medium leading-tight truncate text-tier-1">
+                  {toast.message}
+                </p>
               </div>
 
               <button
                 onClick={() => removeToast(toast.id)}
-                className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors shrink-0"
+                className="p-1.5 rounded-lg hover:bg-[var(--theme-surface-well)] text-tier-3 hover:text-[var(--theme-text-1)] transition-all duration-200 active:scale-[0.98] studio-focus shrink-0"
                 aria-label="Dismiss notification"
               >
                 <X className="w-3.5 h-3.5" />

@@ -6,12 +6,12 @@ export const THEMES = [
     id: 'obsidian',
     name: 'Obsidian',
     tag: 'Blueprint',
-    desc: 'Architectural graphite with cobalt precision',
+    desc: 'Deep studio graphite with precision blue',
     isDark: true,
     colors: {
-      bg: '#08090d',
-      panel: '#0f121a',
-      accent: '#3b82f6',
+      bg: '#09090b',
+      panel: '#121215',
+      accent: '#0a84ff',
     },
   },
   {
@@ -81,9 +81,9 @@ export const THEMES = [
     desc: 'Pristine studio canvas & international blue',
     isDark: false,
     colors: {
-      bg: '#f8fafc',
+      bg: '#f5f5f7',
       panel: '#ffffff',
-      accent: '#2563eb',
+      accent: '#0071e3',
     },
   },
 ];

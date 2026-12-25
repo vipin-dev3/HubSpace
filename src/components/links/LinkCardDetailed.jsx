@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import {
-  ArrowUpRight,
-  Copy,
-  Check,
-} from 'lucide-react';
+import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { useLinks } from '../../hooks/useContexts';
 import FaviconImage from '../common/FaviconImage';
 import { extractDomain } from '../../utils/urlHelper';
+
+function formatMonthYear(iso) {
+  if (!iso || Number.isNaN(Date.parse(iso))) return null;
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export default function LinkCardDetailed({ link }) {
   const { incrementClick, setSelectedTag, addToast } = useLinks();
@@ -14,6 +18,7 @@ export default function LinkCardDetailed({ link }) {
 
   const isProject = link.categoryId === 'my-projects';
   const domain = extractDomain(link.url);
+  const formattedDate = formatMonthYear(link.createdAt);
 
   const handleCopy = (e) => {
     e.preventDefault();
@@ -31,19 +36,12 @@ export default function LinkCardDetailed({ link }) {
   };
 
   return (
-    <div
-      className={`group relative rounded-xl craft-card p-4 sm:p-4.5 flex flex-col justify-between transition-all duration-200 ${
-        isProject
-          ? 'border-amber-500/25 hover:border-amber-500/50 dark:border-amber-500/20 dark:hover:border-amber-400/40'
-          : ''
-      }`}
-    >
-      {/* Top Section: Favicon, Title, Domain & Copy */}
+    <article className="group relative rounded-2xl craft-card p-6 flex flex-col justify-between">
+      {/* Top Section */}
       <div>
-        <div className="flex items-start justify-between gap-3 mb-2.5">
-          <div className="flex items-start gap-3 min-w-0">
-            {/* Favicon container */}
-            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center shrink-0 mt-0.5">
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-start gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center shrink-0">
               <FaviconImage url={link.url} title={link.title} className="w-5 h-5" />
             </div>
 
@@ -53,16 +51,16 @@ export default function LinkCardDetailed({ link }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => incrementClick(link.id)}
-                className="text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1 leading-snug group/link"
+                className="text-sm font-semibold tracking-[-0.02em] text-tier-1 hover:text-[var(--theme-accent)] transition-colors duration-200 flex items-center gap-1.5 leading-snug studio-focus rounded"
               >
                 <span className="truncate">{link.title}</span>
               </a>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate">
+              <div className="flex items-center gap-2 mt-1">
+                <p className="text-[11px] font-mono text-tier-3 truncate">
                   {domain}
                 </p>
                 {isProject && (
-                  <span className="text-[9px] font-mono font-medium px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md surface-well text-amber-500 shrink-0">
                     Project
                   </span>
                 )}
@@ -70,10 +68,9 @@ export default function LinkCardDetailed({ link }) {
             </div>
           </div>
 
-          {/* Quick Copy Action */}
           <button
             onClick={handleCopy}
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors shrink-0"
+            className="p-2 rounded-xl text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus shrink-0"
             title="Copy URL"
             aria-label="Copy link"
           >
@@ -85,22 +82,21 @@ export default function LinkCardDetailed({ link }) {
           </button>
         </div>
 
-        {/* Description */}
-        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3.5">
+        {/* Tier 2 Body Copy */}
+        <p className="text-xs text-tier-2 line-clamp-2 leading-relaxed mb-6">
           {link.description || 'No description provided.'}
         </p>
       </div>
 
-      {/* Bottom Section: Tags & Action Telemetry */}
-      <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] space-y-2.5">
-        {/* Tag Badges */}
+      {/* Bottom Section: Minimal Tags & Action Row */}
+      <div className="pt-4 border-t border-[var(--theme-border)] space-y-4">
         {link.tags && link.tags.length > 0 && (
           <div className="flex items-center gap-1.5 flex-wrap">
-            {link.tags.map((tag) => (
+            {link.tags.slice(0, 3).map((tag) => (
               <button
                 key={tag}
                 onClick={(e) => handleTagClick(e, tag)}
-                className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/20 border border-slate-200/60 dark:border-white/[0.06] transition-colors"
+                className="text-[10px] font-mono px-2 py-0.5 rounded-lg surface-well text-tier-3 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus"
                 title={`Filter by tag #${tag}`}
               >
                 #{tag}
@@ -109,10 +105,9 @@ export default function LinkCardDetailed({ link }) {
           </div>
         )}
 
-        {/* Card Footer */}
-        <div className="flex items-center justify-between text-xs pt-0.5">
-          <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate">
-            {domain}
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="text-[11px] font-mono tabular-nums text-tier-3">
+            {formattedDate || ''}
           </span>
 
           <a
@@ -120,13 +115,13 @@ export default function LinkCardDetailed({ link }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => incrementClick(link.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-500 dark:hover:text-white font-medium text-xs transition-colors shadow-sm group/open"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl surface-well hover:border-[var(--theme-border-hover)] text-tier-1 font-medium text-xs transition-all duration-200 active:scale-[0.98] studio-focus group/open"
           >
             <span>Launch</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-tier-3 group-hover/open:text-[var(--theme-accent)] group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5 transition-all duration-200" />
           </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

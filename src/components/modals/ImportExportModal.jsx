@@ -22,8 +22,8 @@ export default function ImportExportModal() {
   } = useLinks();
 
   const isOpen = modalState.importExportOpen;
-  const [activeTab, setActiveTab] = useState('backup'); // 'backup' | 'restore' | 'reset'
-  const [importMode, setImportMode] = useState('merge'); // 'merge' | 'replace'
+  const [activeTab, setActiveTab] = useState('backup');
+  const [importMode, setImportMode] = useState('merge');
   const [jsonText, setJsonText] = useState('');
   const [fileError, setFileError] = useState('');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -51,7 +51,6 @@ export default function ImportExportModal() {
     reader.onload = (event) => {
       try {
         const content = event.target.result;
-        // Test parsing
         JSON.parse(content);
         setJsonText(content);
         setFileError('');
@@ -79,6 +78,13 @@ export default function ImportExportModal() {
     handleClose();
   };
 
+  const tabButtonClass = (isActive) =>
+    `flex-1 py-2 text-xs font-medium rounded-lg transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-1.5 ${
+      isActive
+        ? 'bg-[var(--theme-card)] text-tier-1 shadow-fine border border-[var(--theme-border)] font-semibold'
+        : 'text-tier-3 hover:text-[var(--theme-text-1)] border border-transparent'
+    }`;
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
@@ -88,7 +94,7 @@ export default function ImportExportModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleClose}
-          className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
         />
 
         {/* Modal Window */}
@@ -96,20 +102,20 @@ export default function ImportExportModal() {
           initial={{ opacity: 0, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 10 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-lg rounded-2xl craft-panel hairline-sheen border border-slate-200 dark:border-white/[0.1] shadow-elevated dark:shadow-elevated-dark p-6 sm:p-7 z-10 my-auto bg-white dark:bg-[#0f121a]"
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-lg rounded-2xl craft-card hairline-sheen shadow-elevated dark:shadow-elevated-dark p-6 sm:p-8 z-10 my-auto"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/[0.07] mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center text-slate-700 dark:text-slate-300">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--theme-border)] mb-6">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl surface-well flex items-center justify-center text-tier-2">
                 <FileJson className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-base font-semibold text-tier-1 tracking-[-0.03em]">
                   Directory Data & Sync
                 </h3>
-                <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] font-mono text-tier-3 mt-0.5">
                   Export, import, or synchronize bookmarks
                 </p>
               </div>
@@ -117,64 +123,45 @@ export default function ImportExportModal() {
 
             <button
               onClick={handleClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
+              className="p-2 rounded-xl text-tier-3 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
+              aria-label="Close modal"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-[#121622] border border-slate-200/80 dark:border-white/[0.06] mb-5">
-            <button
-              onClick={() => setActiveTab('backup')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                activeTab === 'backup'
-                  ? 'bg-white dark:bg-[#1b2234] text-slate-900 dark:text-white shadow-sm border border-slate-200/50 dark:border-white/10 font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
+          <div className="flex items-center p-1 rounded-xl surface-well gap-1 mb-6">
+            <button onClick={() => setActiveTab('backup')} className={tabButtonClass(activeTab === 'backup')}>
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
             </button>
 
-            <button
-              onClick={() => setActiveTab('restore')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                activeTab === 'restore'
-                  ? 'bg-white dark:bg-[#1b2234] text-slate-900 dark:text-white shadow-sm border border-slate-200/50 dark:border-white/10 font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
+            <button onClick={() => setActiveTab('restore')} className={tabButtonClass(activeTab === 'restore')}>
               <Upload className="w-3.5 h-3.5" />
               <span>Import</span>
             </button>
 
-            <button
-              onClick={() => setActiveTab('reset')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                activeTab === 'reset'
-                  ? 'bg-white dark:bg-[#1b2234] text-slate-900 dark:text-white shadow-sm border border-slate-200/50 dark:border-white/10 font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
+            <button onClick={() => setActiveTab('reset')} className={tabButtonClass(activeTab === 'reset')}>
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
           </div>
 
-          {/* Tab Content */}
+          {/* Export Tab */}
           {activeTab === 'backup' && (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0c0e15] border border-slate-200 dark:border-white/[0.08]">
-                <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-1">
+              <div className="p-4 rounded-xl surface-well">
+                <h4 className="text-xs font-semibold tracking-[-0.02em] text-tier-1 mb-1">
                   Download Bookmark Archive
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Export includes all {links.length} bookmarks across {categories.length} categories formatted in clean, human-readable JSON.
+                <p className="text-xs text-tier-2 leading-relaxed">
+                  Export includes all <span className="font-mono tabular-nums">{links.length}</span> bookmarks across{' '}
+                  <span className="font-mono tabular-nums">{categories.length}</span> categories formatted in JSON.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 dark:text-slate-500 px-1">
+              <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-tier-3 px-1">
                 <span>Items: {links.length}</span>
                 <span>Clusters: {categories.length}</span>
                 <span>Format: .json</span>
@@ -182,7 +169,7 @@ export default function ImportExportModal() {
 
               <button
                 onClick={exportBookmarks}
-                className="w-full py-2.5 rounded-xl font-medium text-xs text-white bg-slate-900 hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-500 dark:hover:text-white flex items-center justify-center gap-2 transition-all shadow-sm"
+                className="btn-focal w-full py-2.5 rounded-xl font-medium text-xs flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] studio-focus"
               >
                 <Download className="w-4 h-4" />
                 <span>Download JSON Archive</span>
@@ -190,9 +177,9 @@ export default function ImportExportModal() {
             </div>
           )}
 
+          {/* Import Tab */}
           {activeTab === 'restore' && (
-            <div className="space-y-3.5">
-              {/* File Upload Trigger */}
+            <div className="space-y-4">
               <div>
                 <input
                   type="file"
@@ -204,17 +191,16 @@ export default function ImportExportModal() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-4 border border-dashed border-slate-300 dark:border-white/[0.1] hover:border-blue-500 dark:hover:border-blue-400 rounded-xl text-center flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer bg-slate-50/50 dark:bg-[#0c0e15]/50"
+                  className="w-full py-5 border border-dashed border-[var(--theme-border)] hover:border-[var(--theme-accent)] rounded-xl text-center flex flex-col items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.98] studio-focus cursor-pointer surface-well"
                 >
-                  <Upload className="w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors" />
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <Upload className="w-5 h-5 text-tier-3" />
+                  <span className="text-xs font-medium text-tier-1">
                     Select a .JSON archive file
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">or paste raw JSON below</span>
+                  <span className="text-[11px] text-tier-3 font-mono">or paste raw JSON below</span>
                 </button>
               </div>
 
-              {/* Raw JSON textarea */}
               <div>
                 <textarea
                   value={jsonText}
@@ -224,39 +210,38 @@ export default function ImportExportModal() {
                   }}
                   rows={3}
                   placeholder='{"categories": [...], "links": [...]}'
-                  className="w-full px-3 py-2 rounded-xl font-mono text-xs bg-slate-50 dark:bg-[#0c0e15] border border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500/50 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs surface-input placeholder:text-[var(--theme-text-3)] resize-none"
                 />
-                {fileError && <p className="text-[11px] text-rose-500 mt-1">{fileError}</p>}
+                {fileError && <p className="text-xs text-rose-500 mt-1.5">{fileError}</p>}
               </div>
 
-              {/* Import Mode Radio */}
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0c0e15] border border-slate-200 dark:border-white/[0.08] space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
-                  Collision Strategy:
+              <div className="p-4 rounded-xl surface-well space-y-2">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-tier-3 block">
+                  Collision Strategy
                 </span>
                 <div className="flex gap-4">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 dark:text-slate-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-tier-2">
                     <input
                       type="radio"
                       name="importMode"
                       value="merge"
                       checked={importMode === 'merge'}
                       onChange={() => setImportMode('merge')}
-                      className="text-blue-600 focus:ring-blue-500"
+                      className="accent-[var(--theme-accent)]"
                     />
-                    <span>Merge (combine with existing)</span>
+                    <span>Merge (combine)</span>
                   </label>
 
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 dark:text-slate-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-tier-2">
                     <input
                       type="radio"
                       name="importMode"
                       value="replace"
                       checked={importMode === 'replace'}
                       onChange={() => setImportMode('replace')}
-                      className="text-blue-600 focus:ring-blue-500"
+                      className="accent-[var(--theme-accent)]"
                     />
-                    <span>Replace (overwrite directory)</span>
+                    <span>Replace all</span>
                   </label>
                 </div>
               </div>
@@ -264,10 +249,10 @@ export default function ImportExportModal() {
               <button
                 onClick={handleExecuteImport}
                 disabled={!jsonText.trim()}
-                className={`w-full py-2.5 rounded-xl font-medium text-xs text-white transition-all flex items-center justify-center gap-2 ${
+                className={`w-full py-2.5 rounded-xl font-medium text-xs transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2 ${
                   jsonText.trim()
-                    ? 'bg-slate-900 hover:bg-blue-600 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-500 dark:hover:text-white shadow-sm'
-                    : 'bg-slate-200 dark:bg-white/[0.05] text-slate-400 cursor-not-allowed'
+                    ? 'btn-focal'
+                    : 'surface-well text-tier-3 cursor-not-allowed'
                 }`}
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -276,14 +261,17 @@ export default function ImportExportModal() {
             </div>
           )}
 
+          {/* Reset Tab */}
           {activeTab === 'reset' && (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-200">
-                <div className="flex items-start gap-2.5">
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <div className="flex items-start gap-3">
                   <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-xs font-semibold tracking-tight">Factory Reset</h4>
-                    <p className="text-xs mt-0.5 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <h4 className="text-xs font-semibold tracking-[-0.02em] text-tier-1">
+                      Factory Reset
+                    </h4>
+                    <p className="text-xs mt-1 leading-relaxed text-tier-2">
                       This resets HubSpace back to the default curated nodes. Any custom bookmarks created locally will be cleared.
                     </p>
                   </div>
@@ -293,22 +281,22 @@ export default function ImportExportModal() {
               {!showResetConfirm ? (
                 <button
                   onClick={() => setShowResetConfirm(true)}
-                  className="w-full py-2.5 rounded-xl font-medium text-xs text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-xl font-medium text-xs text-rose-500 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 transition-all duration-200 active:scale-[0.98] studio-focus flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Restore Factory Defaults</span>
                 </button>
               ) : (
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowResetConfirm(false)}
-                    className="flex-1 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
+                    className="flex-1 py-2.5 rounded-xl text-xs font-medium text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)] transition-all duration-200 active:scale-[0.98] studio-focus"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleExecuteReset}
-                    className="flex-1 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all shadow-sm"
+                    className="flex-1 py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all duration-200 active:scale-[0.98] studio-focus shadow-sm"
                   >
                     Confirm Reset
                   </button>

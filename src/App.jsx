@@ -38,7 +38,7 @@ export default function App() {
       return categories.filter((cat) => cat.id === selectedCategory);
     }
 
-    // "all": show categories that have matching links (or show all if no search query)
+    // "all": show categories that have matching links
     return categories.filter((cat) => (linksByCategory[cat.id]?.length || 0) > 0);
   }, [categories, selectedCategory, linksByCategory]);
 
@@ -47,17 +47,17 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col theme-canvas text-slate-900 dark:text-slate-100 transition-colors relative selection:bg-blue-500/20">
-      {/* Architectural Background Grid & Single Soft Light Cone */}
-      <div className="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-60 dark:opacity-80" />
+    <div className="min-h-screen flex flex-col theme-canvas relative">
+      {/* Subtle Architectural Dot Field & Soft Studio Ambient Light */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40 dark:opacity-50" />
       <div className="ambient-light-cone" />
 
       {/* Header */}
       <Header />
 
-      {/* Main Content Area */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16">
-        {/* Top Telemetry / Status Deck */}
+      {/* Main Content Area (8px spacing rhythm) */}
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+        {/* Top Metrics Bar */}
         <StatsOverview />
 
         {/* Command Search Bar & Category Navigation */}
@@ -67,30 +67,32 @@ export default function App() {
         {filteredLinks.length === 0 || visibleCategories.length === 0 ? (
           <EmptyState />
         ) : (
-          visibleCategories.map((category) => (
-            <CategorySection
-              key={category.id}
-              category={category}
-              links={linksByCategory[category.id] || []}
-            />
-          ))
+          <div className="space-y-8">
+            {visibleCategories.map((category) => (
+              <CategorySection
+                key={category.id}
+                category={category}
+                links={linksByCategory[category.id] || []}
+              />
+            ))}
+          </div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-200/80 dark:border-white/[0.06] py-6 text-xs text-slate-500 dark:text-slate-400 craft-panel backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="font-semibold text-slate-800 dark:text-slate-200 tracking-tight">HubSpace Atlas</span>
-            <span className="text-slate-300 dark:text-slate-700">•</span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">Curated Web & Developer Directory</span>
+      {/* Studio Footer */}
+      <footer className="relative z-10 border-t border-[var(--theme-border)] py-6 text-xs craft-panel">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="font-semibold text-tier-1 tracking-[-0.03em]">HubSpace</span>
+            <span className="text-tier-3">/</span>
+            <span className="text-[11px] text-tier-2">Curated Web & Developer Directory</span>
           </div>
-          <div className="flex items-center gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Secure Client Storage
+          <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums text-tier-3">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Local Vault
             </span>
-            <span className="text-slate-300 dark:text-slate-700">•</span>
+            <span>/</span>
             <span>Zero Tracking</span>
           </div>
         </div>

@@ -35,10 +35,10 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        'fine': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        'elevated': '0 4px 16px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
-        'elevated-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.7), 0 4px 12px -2px rgba(0, 0, 0, 0.5)',
-        'glow-accent': '0 0 20px -3px rgba(37, 99, 235, 0.25)',
+        'fine': '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+        'elevated': '0 12px 32px -8px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04)',
+        'elevated-dark': '0 20px 44px -10px rgba(0, 0, 0, 0.65), 0 6px 16px -4px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+        'glow-accent': '0 0 24px -6px var(--theme-glow)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

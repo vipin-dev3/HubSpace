@@ -8,7 +8,6 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Close dropdown on click outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -25,22 +24,20 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
 
   return (
     <div className="relative shrink-0" ref={dropdownRef}>
-      {/* Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs font-medium craft-panel text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all border border-slate-200/80 dark:border-white/[0.08]"
+        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium surface-well text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus"
         title={`Current theme: ${activeThemeMeta.name} (${activeThemeMeta.tag})`}
         aria-label="Select color theme"
       >
-        {/* Active Theme Color Swatch */}
         <div className="flex items-center -space-x-1 shrink-0">
           <span
-            className="w-2.5 h-2.5 rounded-full border border-black/20 dark:border-white/20 shadow-xs"
+            className="w-2.5 h-2.5 rounded-full border border-black/20 dark:border-white/20"
             style={{ backgroundColor: activeThemeMeta.colors.bg }}
           />
           <span
-            className="w-2.5 h-2.5 rounded-full border border-black/20 dark:border-white/20 shadow-xs ring-1 ring-white/10"
+            className="w-2.5 h-2.5 rounded-full border border-black/20 dark:border-white/20 ring-1 ring-white/10"
             style={{ backgroundColor: activeThemeMeta.colors.accent }}
           />
         </div>
@@ -52,37 +49,34 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
         )}
 
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-tier-3 transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
       </button>
 
-      {/* Floating Theme Selection Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className={`absolute ${
               align === 'right' ? 'right-0' : 'left-0'
-            } mt-1.5 w-64 sm:w-72 z-50 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark border border-slate-200 dark:border-white/[0.1] overflow-hidden`}
+            } mt-2 w-72 z-50 rounded-2xl craft-panel shadow-elevated dark:shadow-elevated-dark overflow-hidden`}
           >
-            {/* Header */}
-            <div className="px-3.5 py-2.5 border-b border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white">
-                <Palette className="w-3.5 h-3.5 text-blue-500" />
+            <div className="px-4 py-3 border-b border-[var(--theme-border)] flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-[-0.02em] text-tier-1">
+                <Palette className="w-3.5 h-3.5" style={{ color: 'var(--theme-accent)' }} />
                 <span>Theme Aesthetics</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
+              <span className="text-[11px] font-mono tabular-nums text-tier-3">
                 {availableThemes.length} presets
               </span>
             </div>
 
-            {/* List of themes */}
-            <div className="p-1.5 max-h-80 overflow-y-auto space-y-1">
+            <div className="p-2 max-h-80 overflow-y-auto space-y-1">
               {availableThemes.map((item) => {
                 const isSelected = item.id === theme;
 
@@ -94,39 +88,44 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
                       setTheme(item.id);
                       setIsOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs transition-all text-left group ${
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs transition-all duration-200 active:scale-[0.98] studio-focus text-left ${
                       isSelected
-                        ? 'bg-slate-100 dark:bg-white/[0.08] font-semibold text-slate-900 dark:text-white shadow-xs'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04]'
+                        ? 'bg-[var(--theme-surface-well)] font-semibold text-tier-1'
+                        : 'text-tier-2 hover:text-[var(--theme-text-1)] hover:bg-[var(--theme-surface-well)]'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {/* Swatch Pill */}
+                    <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className="w-8 h-8 rounded-lg flex items-center justify-center p-1.5 border border-slate-300/40 dark:border-white/10 shrink-0 shadow-xs"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center p-1.5 border border-[var(--theme-border)] shrink-0"
                         style={{ backgroundColor: item.colors.bg }}
                       >
                         <span
-                          className="w-3.5 h-3.5 rounded-full shadow-xs ring-1 ring-white/20"
+                          className="w-3.5 h-3.5 rounded-full ring-1 ring-white/20"
                           style={{ backgroundColor: item.colors.accent }}
                         />
                       </div>
 
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <span className="truncate text-xs font-semibold">{item.name}</span>
-                          <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-slate-200/60 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 shrink-0">
+                          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded surface-well text-tier-3 shrink-0">
                             {item.tag}
                           </span>
                         </div>
-                        <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                        <p className="text-[11px] text-tier-3 truncate mt-0.5">
                           {item.desc}
                         </p>
                       </div>
                     </div>
 
                     {isSelected && (
-                      <div className="shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                      <div
+                        className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                        style={{
+                          backgroundColor: 'var(--theme-accent-subtle)',
+                          color: 'var(--theme-accent)',
+                        }}
+                      >
                         <Check className="w-3 h-3 stroke-[2.5]" />
                       </div>
                     )}
@@ -140,4 +139,3 @@ export default function ThemeSelector({ align = 'right', showLabel = true }) {
     </div>
   );
 }
-

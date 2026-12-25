@@ -19,107 +19,93 @@ export default function Header() {
     setModalState,
   } = useLinks();
 
-  return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl craft-panel border-b border-slate-200/80 dark:border-white/[0.07] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18 gap-3 sm:gap-6">
-          {/* Logo & Brand Identity */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="relative group flex items-center justify-center">
-              <BrandLogo className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl" />
-            </div>
+  const viewButtonClass = (isActive) =>
+    `p-1.5 rounded-lg text-xs font-medium transition-all duration-200 active:scale-[0.98] studio-focus ${
+      isActive
+        ? 'bg-[var(--theme-card)] text-[var(--theme-accent)] shadow-fine border border-[var(--theme-border)]'
+        : 'text-tier-3 hover:text-[var(--theme-text-1)] border border-transparent'
+    }`;
 
+  return (
+    <header className="sticky top-0 z-40 craft-panel border-b border-[var(--theme-border)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-4 sm:gap-6">
+          {/* Brand Identity */}
+          <div className="flex items-center gap-3 shrink-0">
+            <BrandLogo className="w-9 h-9 rounded-xl" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-semibold tracking-[-0.03em] text-slate-900 dark:text-white">
-                  HubSpace
-                </span>
-                <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[9px] font-mono font-medium tracking-wide uppercase rounded bg-blue-500/10 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 border border-blue-500/20">
-                  Atlas
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block tracking-tight">
+              <h1 className="text-base sm:text-lg font-semibold tracking-[-0.03em] text-tier-1 leading-none">
+                HubSpace
+              </h1>
+              <p className="text-[11px] text-tier-3 hidden md:block mt-1">
                 Curated Digital Intelligence & Resources
               </p>
             </div>
           </div>
 
-          {/* Right Action Tools & Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Right Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             {/* View Switcher Segmented Control */}
-            <div className="flex items-center p-0.5 sm:p-1 rounded-xl bg-slate-100 dark:bg-[#121622] border border-slate-200/80 dark:border-white/[0.08]">
+            <div className="flex items-center p-1 rounded-xl surface-well gap-0.5">
               <button
                 onClick={() => setViewMode('detailed')}
-                className={`p-1.5 rounded-lg text-xs font-medium transition-all ${
-                  viewMode === 'detailed'
-                    ? 'bg-white dark:bg-[#1b2234] text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/50 dark:border-white/10'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
+                className={viewButtonClass(viewMode === 'detailed')}
                 title="Detailed Cards View"
                 aria-label="Detailed cards view"
               >
-                <Grid3X3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Grid3X3 className="w-4 h-4" />
               </button>
 
               <button
                 onClick={() => setViewMode('compact')}
-                className={`p-1.5 rounded-lg text-xs font-medium transition-all ${
-                  viewMode === 'compact'
-                    ? 'bg-white dark:bg-[#1b2234] text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/50 dark:border-white/10'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
+                className={viewButtonClass(viewMode === 'compact')}
                 title="Compact Grid View"
                 aria-label="Compact grid view"
               >
-                <LayoutGrid className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <LayoutGrid className="w-4 h-4" />
               </button>
 
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-lg text-xs font-medium transition-all ${
-                  viewMode === 'list'
-                    ? 'bg-white dark:bg-[#1b2234] text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/50 dark:border-white/10'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
+                className={viewButtonClass(viewMode === 'list')}
                 title="List View"
                 aria-label="List view"
               >
-                <List className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <List className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Export / Import Button */}
+            {/* Backup / Restore Button */}
             <button
               onClick={() => setModalState((prev) => ({ ...prev, importExportOpen: true }))}
-              className="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-medium bg-slate-100/80 dark:bg-[#121622] hover:bg-slate-200/70 dark:hover:bg-[#181d2d] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08] transition-colors flex items-center gap-1.5"
+              className="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-medium surface-well text-tier-2 hover:text-[var(--theme-text-1)] hover:border-[var(--theme-border-hover)] transition-all duration-200 active:scale-[0.98] studio-focus flex items-center gap-1.5"
               title="Backup / Restore Bookmarks (JSON)"
             >
-              <DownloadCloud className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+              <DownloadCloud className="w-3.5 h-3.5" />
               <span className="hidden xl:inline text-[11px] font-mono">Sync</span>
             </button>
 
-            {/* Theme Selector Palette */}
+            {/* Theme Selector */}
             <ThemeSelector align="right" />
 
-            {/* User Session Pill & Logout */}
-            <div className="flex items-center gap-1 pl-1 border-l border-slate-200/80 dark:border-white/[0.08]">
-              <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100/80 dark:bg-[#121622] border border-slate-200/80 dark:border-white/[0.08] text-[11px] font-mono text-slate-600 dark:text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            {/* Session & Logout */}
+            <div className="flex items-center gap-1.5 pl-2 border-l border-[var(--theme-border)]">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-xl surface-well text-[11px] font-mono text-tier-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>Dracula</span>
               </div>
 
               <button
                 onClick={logout}
-                className="p-2 sm:px-2.5 sm:py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all flex items-center gap-1"
+                className="p-2 rounded-xl text-xs font-medium text-tier-3 hover:text-rose-500 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all duration-200 active:scale-[0.98] studio-focus"
                 title="Sign Out (Dracula)"
                 aria-label="Sign out"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline text-[11px]">Logout</span>
+                <LogOut className="w-4 h-4" />
               </button>
             </div>
 
-            {/* + Add Link Action Button */}
+            {/* Primary Focal Action */}
             <button
               onClick={() =>
                 setModalState((prev) => ({
@@ -129,10 +115,10 @@ export default function Header() {
                   preselectedCategory: null,
                 }))
               }
-              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2 rounded-xl font-medium text-xs sm:text-xs text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 shadow-sm border border-blue-500/30 transition-all duration-150"
+              className="btn-focal flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-medium text-xs transition-all duration-200 active:scale-[0.98] studio-focus"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span className="font-semibold">New Link</span>
+              <span>New Link</span>
             </button>
           </div>
         </div>
