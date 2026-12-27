@@ -93,7 +93,7 @@ async function run() {
     });
     const page = await context.newPage();
 
-    // 1. Login Gate (Obsidian Dark)
+    // 1. Login Gate (Clean Studio default)
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT_DIR, 'login-gate.png') });
@@ -108,20 +108,17 @@ async function run() {
     await page.getByText('Total Nodes').waitFor({ state: 'visible' });
     await page.waitForTimeout(600);
 
-    // 2. Dashboard (Obsidian Dark)
-    await page.screenshot({ path: path.join(OUT_DIR, 'dashboard-obsidian.png') });
-
-    // 3. Switch to Clean Studio (Light Theme)
-    await page.getByLabel('Select color theme').click();
-    await page.waitForTimeout(200);
-    await page.getByText('Clean Studio').click();
-    await page.waitForTimeout(400);
+    // 2. Dashboard (Clean Studio Light default)
     await page.screenshot({ path: path.join(OUT_DIR, 'dashboard-light.png') });
 
-    // 4. Switch back to Obsidian, filter & Compact Grid view
+    // 3. Switch to Obsidian (Dark Theme)
     await page.getByLabel('Select color theme').click();
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(200);
     await page.getByText('Obsidian').click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(OUT_DIR, 'dashboard-obsidian.png') });
+
+    // 4. Filter & Compact Grid view in Obsidian
     await page.getByPlaceholder(/search bookmarks/i).fill('AI');
     await page.getByLabel('Compact grid view').click();
     await page.waitForTimeout(400);

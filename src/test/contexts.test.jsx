@@ -37,6 +37,16 @@ describe('AuthProvider & useAuth', () => {
 });
 
 describe('ThemeProvider & useTheme', () => {
+  it('defaults to Clean Studio (light) with Obsidian second', () => {
+    const wrapper = ({ children }) => <ThemeProvider>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+
+    expect(result.current.theme).toBe('light');
+    expect(result.current.isDark).toBe(false);
+    expect(result.current.availableThemes[0].id).toBe('light');
+    expect(result.current.availableThemes[1].id).toBe('obsidian');
+  });
+
   it('migrates legacy dark theme, switches themes, and cycles', () => {
     localStorage.setItem('hubspace_theme', 'dark');
     const wrapper = ({ children }) => <ThemeProvider>{children}</ThemeProvider>;

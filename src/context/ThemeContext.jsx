@@ -5,14 +5,16 @@ import { ThemeContext } from './store';
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
+      const isV2 = localStorage.getItem('hubspace_theme_v2') === '1';
       const saved = localStorage.getItem('hubspace_theme');
       if (saved) {
         if (saved === 'dark') return 'obsidian';
+        if (!isV2 && saved === 'obsidian') return 'light';
         if (THEMES.some((t) => t.id === saved)) return saved;
       }
-      return 'obsidian';
+      return 'light';
     } catch {
-      return 'obsidian';
+      return 'light';
     }
   });
 
@@ -40,6 +42,7 @@ export function ThemeProvider({ children }) {
 
     try {
       localStorage.setItem('hubspace_theme', theme);
+      localStorage.setItem('hubspace_theme_v2', '1');
     } catch (e) {
       console.warn('LocalStorage error saving theme:', e);
     }

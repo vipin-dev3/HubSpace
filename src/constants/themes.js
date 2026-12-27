@@ -3,6 +3,18 @@
  */
 export const THEMES = [
   {
+    id: 'light',
+    name: 'Clean Studio',
+    tag: 'Paper',
+    desc: 'Pristine studio canvas & international blue',
+    isDark: false,
+    colors: {
+      bg: '#f5f5f7',
+      panel: '#ffffff',
+      accent: '#0071e3',
+    },
+  },
+  {
     id: 'obsidian',
     name: 'Obsidian',
     tag: 'Blueprint',
@@ -72,18 +84,6 @@ export const THEMES = [
       bg: '#0e0b07',
       panel: '#1a130b',
       accent: '#f59e0b',
-    },
-  },
-  {
-    id: 'light',
-    name: 'Clean Studio',
-    tag: 'Paper',
-    desc: 'Pristine studio canvas & international blue',
-    isDark: false,
-    colors: {
-      bg: '#f5f5f7',
-      panel: '#ffffff',
-      accent: '#0071e3',
     },
   },
 ];
