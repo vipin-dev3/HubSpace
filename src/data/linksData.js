@@ -576,7 +576,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 2. Creative Studio & Design (30 links)
+  // 2. Creative Studio & Design (31 links)
   // ==========================================
   {
     id: 'link-jitter-video',
@@ -907,6 +907,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-19T14:40:00.000Z',
+  },
+  {
+    id: 'link-raylight',
+    title: 'Raylight',
+    url: 'https://www.raylight.app/',
+    description: 'Browser-based motion design and 3D canvas editor for creating product launch videos, UI demos, and animated mockups with MCP support and a free tier.',
+    categoryId: 'creative-design',
+    tags: ['Motion Design', '3D Mockups', 'Video', 'UI Animation', 'Freemium'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-28T09:26:00.000Z',
   },
 
   // ==========================================
