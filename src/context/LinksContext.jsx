@@ -3,7 +3,7 @@ import Fuse from 'fuse.js';
 import { INITIAL_CATEGORIES, INITIAL_LINKS } from '../data/linksData';
 import { LinksContext } from './store';
 
-const CURRENT_DATA_VERSION = 'v26_raylight_motion_editor';
+const CURRENT_DATA_VERSION = 'v27_promptstudio_project';
 
 // Explicitly banned or removed services (paid-only, paywalled, or legacy)
 const BANNED_URL_SUBSTRINGS = [

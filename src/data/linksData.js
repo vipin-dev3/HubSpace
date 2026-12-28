@@ -10,6 +10,7 @@ import rogLogo from '../assets/project-logos/rog.svg';
 import designvaultLogo from '../assets/project-logos/designvault.svg';
 import keycraftLogo from '../assets/project-logos/keycraft.jpg';
 import drawingArchiveLogo from '../assets/project-logos/drawing-archive.svg';
+import promptstudioLogo from '../assets/project-logos/promptstudio.svg';
 
 export const INITIAL_CATEGORIES = [
   {
@@ -143,7 +144,7 @@ export const INITIAL_CATEGORIES = [
 
 export const INITIAL_LINKS = [
   // ==========================================
-  // 0. My Projects (7 links)
+  // 0. My Projects (8 links)
   // ==========================================
   {
     id: 'link-project-medaidconnect',
@@ -228,6 +229,18 @@ export const INITIAL_LINKS = [
     isPinned: true,
     clickCount: 0,
     createdAt: '2026-11-15T10:30:00.000Z',
+  },
+  {
+    id: 'link-project-promptstudio',
+    title: 'PromptStudio — Prompt Engineering Workbench',
+    url: 'https://promptstudio-demo.onrender.com/',
+    icon: promptstudioLogo,
+    description: 'Prompt engineering workbench for optimizing, testing, evaluating, comparing, and hardening LLM prompts with reusable templates and datasets.',
+    categoryId: 'my-projects',
+    tags: ['Prompt Engineering', 'AI', 'LLM', 'Workbench', 'Project'],
+    isPinned: true,
+    clickCount: 0,
+    createdAt: '2026-12-28T10:58:00.000Z',
   },
 
   // ==========================================
