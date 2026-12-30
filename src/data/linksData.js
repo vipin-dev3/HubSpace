@@ -1941,7 +1941,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 10. Movies & Anime (9 links)
+  // 10. Movies & Anime (10 links)
   // ==========================================
   {
     id: 'link-streamex',
@@ -2041,6 +2041,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-07T12:35:00.000Z',
+  },
+  {
+    id: 'link-cineby',
+    title: 'Cineby',
+    url: 'https://cineby.fi/',
+    description: 'Free ad-free HD streaming portal for browsing and watching trending movies and TV series organized by genre, year, and country.',
+    categoryId: 'movies-anime',
+    tags: ['Movies', 'TV Shows', 'Streaming', 'Cinema', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-30T15:35:00.000Z',
   },
 
   // ==========================================
