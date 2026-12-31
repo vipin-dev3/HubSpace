@@ -3,7 +3,7 @@ import Fuse from 'fuse.js';
 import { INITIAL_CATEGORIES, INITIAL_LINKS } from '../data/linksData';
 import { LinksContext } from './store';
 
-const CURRENT_DATA_VERSION = 'v28_cineby_streaming';
+const CURRENT_DATA_VERSION = 'v29_odysseus_ai_workspace';
 
 // Explicitly banned or removed services (paid-only, paywalled, or legacy)
 const BANNED_URL_SUBSTRINGS = [

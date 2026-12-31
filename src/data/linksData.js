@@ -244,7 +244,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 1. AI & Machine Learning (31 links)
+  // 1. AI & Machine Learning (32 links)
   // ==========================================
   {
     id: 'link-arena-ai',
@@ -586,6 +586,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-19T14:35:00.000Z',
+  },
+  {
+    id: 'link-odysseus',
+    title: 'Odysseus (GitHub)',
+    url: 'https://github.com/odysseus-dev/odysseus',
+    description: 'Open-source self-hosted AI workspace unifying chat, autonomous agents, research, documents, email, notes, and local model workflows.',
+    categoryId: 'ai-tools',
+    tags: ['Self-Hosted', 'AI Workspace', 'AI Agents', 'Local LLM', 'GitHub'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2026-12-31T11:30:00.000Z',
   },
 
   // ==========================================
