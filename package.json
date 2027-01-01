@@ -18,7 +18,7 @@
     "docs:screenshots": "node docs/scripts/capture-screenshots.mjs"
   },
   "dependencies": {
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^14.5.0",
     "fuse.js": "^7.5.0",
