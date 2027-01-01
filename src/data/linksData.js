@@ -1669,7 +1669,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 8. Software & GitHub Repos (17 links)
+  // 8. Software & GitHub Repos (18 links)
   // ==========================================
   {
     id: 'link-openalternative',
@@ -1857,6 +1857,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-19T15:15:00.000Z',
+  },
+  {
+    id: 'link-resume-template',
+    title: 'Resume Template (GitHub)',
+    url: 'https://github.com/cupidbity/resume-template',
+    description: 'Free one-page DOCX and PDF resume template with bullet-point writing formulas tailored for software engineering internships and new grad roles.',
+    categoryId: 'software-tools',
+    tags: ['Resume', 'Career', 'Template', 'GitHub', 'Open Source', 'Software Engineering'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2027-01-01T18:10:00.000Z',
   },
 
   // ==========================================
