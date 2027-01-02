@@ -600,7 +600,7 @@ export const INITIAL_LINKS = [
   },
 
   // ==========================================
-  // 2. Creative Studio & Design (31 links)
+  // 2. Creative Studio & Design (32 links)
   // ==========================================
   {
     id: 'link-jitter-video',
@@ -942,6 +942,17 @@ export const INITIAL_LINKS = [
     isPinned: false,
     clickCount: 0,
     createdAt: '2026-12-28T09:26:00.000Z',
+  },
+  {
+    id: 'link-freegen',
+    title: 'FreeGen',
+    url: 'https://freegen.app/',
+    description: 'Free, no-signup AI image generator powered by Z-Image Turbo for creating artwork, illustrations, and photos from text prompts with multiple aspect ratios.',
+    categoryId: 'creative-design',
+    tags: ['AI Image', 'Generative Art', 'Text-to-Image', 'No Signup', 'Free'],
+    isPinned: false,
+    clickCount: 0,
+    createdAt: '2027-01-02T14:30:00.000Z',
   },
 
   // ==========================================
